@@ -444,6 +444,8 @@ function natalAtivoEm(d){
   return (m === 12 && dia >= 15) || (m === 1 && dia <= 6);
 }
 function natalAtivo(){ return natalAtivoEm(new Date()); }
+// etiqueta "Festivo": itens de evento (Natal por enquanto). Vale pra variantes (afixos) pelo id base.
+function ehFestivo(id){ const a = ITENS[id]; if (!a) return false; return NATAL_IDS_ITENS.indexOf(a[12] != null ? a[12] : id) >= 0; }
 NATAL_IDS_ITENS.forEach(function(i){ if (ITENS[i]) ITENS[i][8] = !natalAtivo(); });
 // monstro de Natal do dia (indice em MONSTROS) ou null. iso = 'YYYY-MM-DD'. Dias alternados; a rotacao usa a semente do jogador.
 function natalMonstroIdx(iso, semente){

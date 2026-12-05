@@ -138,7 +138,7 @@ html{background:var(--bsBg,#282828)}
 <body>
 <div id="bootSplash"><div class="bsPalco"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAEj0lEQVR42s2YX0hbZxjGf4lBaGv8F42mGDJHZqI4sWqFVrwYzuKEteLY6KAUXL0pFNYWBqXQsu1idAwyh0Jv5kXHmIowulrE4TYoo1okSyUVTVxIK5GlxhoTyCCtbdyF/Q7n5H/Ui30g5nvyvud7zvM+75fzHfifDNVektWa/G3xOfbyxd6ulcui8X8Al08bUn4vJ7pviqg1+dtiUTFso36JiG3Uj5yYHMtGrbxcSjC7EOFYvZaWJj2tHU2UxIIAtDTpMenUHKvX0nOmnQJNlMOGQ5h0amYXImzHXn2xJ0Xk0sar0dKkp6rOwuqiO+G/3RFQKJKNj1SZSAgCLU16AKrqLACUGI6z6Z9J+VlOKJsyqTJ5Ip5A/MJiDiQltrroBsDuCKQlk9IjKnXe57MLEUw6Nf/4/6VAE6WwvExaNBrxSbHRiE8xP6A1ckBrJBrxUVheRmF5GQWaaFrPaLIxq/CDuGtBJt2QK5LKM1nvI6I08rIkI1NiOC7N48tWVWeRyivfc7JSRB4oSIhay5VZXXTzdkefYi4fopPkN3L5tTJqTf623Ct56bql50x7UhJyyd94U0004pPmwksAheVlrC66+ePXJQ4bDgGk3F80qUoCcPvHPxU+iScRP796fYivvryQQLqlSZ+0lTN6xDbqVwTLfSJfNNn86vUh7I5AgoriRlK1cIIiIkCUKJkSzoCF0xcGAQs43Hw99BMA730klN7BBRG7I6C4TrJ9JKv2FbKKO1/frqG7u5vJyUnMFc+kuMHBQQkvVy1LZdqXxwC7I8D5vms4lws533cNAINhx0MTExOKWDEX38vz5B7ZFRHbqJ/h8REFptVqOWh8zq27Awr81t0BDhqfo9VqFfjw+EjazSwjEZF84/ud7tlYWdqpcXiGsqNblB3dUsQLLBaeUcSL/HRksnowEsa90t/OuQ8/psRYQZG+NGV8OBBk07fG8PiIRCLTw1HWRBobGgDoai2ip7URnamWEmNF4m+Mb42NlSVuz80zNRcGYN7pzEhEk60anR3v8NfDh8x5AOZhbj5t3pxHRWlpMc1HjjDvdCZs6TkRESQ+u/Qp/ec+4YbFSmdnJ8vPdACEQsGEnOJiUbIg09PTeNwuAL759ru0ZDIqcqW/nZ7aGGaLFY/bhWrrIqHQAMXFpdTW1iXE+/1PCYWCqLYu4nG7MFusfFAbI6+/XfLLro8Tzb29xMIzeL1eQut2tNYxadF4EgBa6xihdTter5dYeIbm3t79O9eEA0Hu3bEBEHk0y6vKm1SfHMPlPMGD30txOU9QfXKMV5U3iTyaBeDeHRvhQHDv5xrRLV2tRQBMzYWJVJt5t6Wav6faAGg765Hi7/9gBuCtrvv8Zn9MwWOPIjdd92T1WyPaUD7ev7RJcGODQGBNwtrOQqlOh2spfe6uicSPlSderK+NuvLEK+F6fYUMy+0onNUBq7GhgXmnU8LNp3qprC8G4OlCSMLlmOeXnyVcnp+qNGnNKpKSXURvqkFvqgGQFpVjmfL3/FpCqGQ+1asgkQzL5VXFrt5pxB8HYi9fqJJhuVzzP8I/dIxkYyj2AAAAAElFTkSuQmCC" alt=""><div class="bsSombra"></div></div><span id="bootSplashTxt">Carregando a masmorra...</span></div>
 <script>try{if(!/^pt/i.test(navigator.language||"pt"))document.getElementById("bootSplashTxt").textContent="Loading the dungeon..."}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=446">
+<link rel="stylesheet" href="style.css?v=447">
 <script>
 // A abertura so sai quando (1) a pagina inteira ja foi lida (DOMContentLoaded) e o 1o quadro do app foi pintado (sair antes mostrava um flash
 // cinza vazio e depois a tela de login por baixo, visto em video de teste) E (2) quem ja tinha sessao neste aparelho teve login confirmado e o
@@ -559,6 +559,7 @@ html{background:var(--bsBg,#282828)}
       <button data-f="cons" data-i18n="inv.filtroCons">Consumíveis</button>
       <button data-f="tesouro" data-i18n="inv.filtroTesouro">Tesouros</button>
       <button data-f="chave" data-i18n="inv.filtroChave">Item-chave</button>
+      <button data-f="festivo" id="invFiltroFestivo" data-i18n="inv.filtroFestivo" style="display:none">Festivo</button>
     </div>
 
     <div class="invfiltros invsub" id="invSubFiltros" style="display:none"></div>
@@ -8635,6 +8636,10 @@ function renderInventario(){
   const total = totalItens();
   document.getElementById('invSub').textContent = total + (total === 1 ? ' item' : ' itens');
 
+  // filtro "Festivo": so aparece pra quem tem algum item de evento
+  const _temFest = inventario.some(s => ehFestivo(s.id));
+  const _fb = document.getElementById('invFiltroFestivo');
+  if (_fb){ _fb.style.display = _temFest ? '' : 'none'; if (!_temFest && filtroInv === 'festivo'){ filtroInv = 'tudo'; document.querySelectorAll('#invFiltros button').forEach(x => x.classList.toggle('on', x.dataset.f === 'tudo')); } }
   const semNada = inventario.length === 0;
   vazio.style.display = semNada ? 'flex' : 'none';
   box.style.display = semNada ? 'none' : 'block';
@@ -8708,6 +8713,7 @@ function renderInventario(){
         && !(it.afx && (semAcento(afxNome(it.afx, false)).indexOf(termoBusca) >= 0 || semAcento(afxNome(it.afx, true)).indexOf(termoBusca) >= 0))) return false;
     if (filtroInv === 'tudo') return true;
     if (filtroInv === 'equip') return SLOTS.includes(t) && (filtroSubEquip === 'todos' || subcatEquip(ITENS[s.id][1], t) === filtroSubEquip);
+    if (filtroInv === 'festivo') return ehFestivo(s.id);
     return t === filtroInv;
   }).sort((a,z) => item(z.id).rar - item(a.id).rar);
 
@@ -8721,6 +8727,7 @@ function renderInventario(){
     c.className = 'cel r' + it.rar;
     c.innerHTML = spriteHTML(it.sp, 32)
       + (s.q > 1 ? '<span class="qtd">'+s.q+'</span>' : '')
+      + (ehFestivo(s.id) ? '<span class="fest"></span>' : '')
       + (SLOTS.some(k => equipado[k] === s.id) ? '<span class="eq"></span>' : '');
     c.onclick = () => { fichaOrigemEl = c; abrirFicha(s.id); };
     frag.appendChild(c);
@@ -8793,7 +8800,7 @@ function abrirFicha(id){
     '<div class="ihead'+(ehEq ? ' eqh' : '')+'">'+
       '<div class="ibox">'+spriteHTML(it.sp, 44)+'</div>'+
       '<div><div class="iname"' + (ehEq ? ' style="color:'+COR_RAR[it.rar]+'"' : '') + '>'+nomeComAfixo(it, en)+'</div>'+
-      '<div class="imeta' + (ehEq ? ' tag' : '') + '" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+'</div></div>'+
+      '<div class="imeta' + (ehEq ? ' tag' : '') + '" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+(ehFestivo(it.id) ? ' · '+(en ? 'Festive' : 'Festivo') : '')+'</div></div>'+
     '</div>'+
     '<div class="ibonus' + (ehEq ? ' istats' : '') + '">'+bonus+'</div>'+
     '<div class="iacts">'+acoes+'</div>';
@@ -9042,7 +9049,7 @@ function abrirFichaGrimorio(id){
     '<div class="ihead">'+
       '<div class="ibox">'+spriteHTML(it.sp, 44)+'</div>'+
       '<div><div class="iname">'+it.nome+'</div>'+
-      '<div class="imeta" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+'</div></div>'+
+      '<div class="imeta" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+(ehFestivo(it.id) ? ' · '+(en ? 'Festive' : 'Festivo') : '')+'</div></div>'+
     '</div>'+
     '<div class="ibonus">'+bonus+'</div>'+
     '<div class="iacts"><button data-a="fechar">' + (en ? 'Close' : 'Fechar') + '</button></div>';
@@ -16612,10 +16619,8 @@ window.mostrarNivelUp = function(nivel, aoFechar){
 
     grid.innerHTML = '';
     let _visiveis = 0;
-    MONSTROS.forEach((m, i) => {
+    const _celBest = (m, i) => {
       const ok = derrotados.has(i);
-      if (m.evento && !ok && !natalAtivo()) return;   // monstro de evento: so aparece se ja derrotado ou durante o evento
-      _visiveis++;
       const cel = document.createElement('div');
       cel.className = 'bestcel';
       cel.innerHTML =
@@ -16625,7 +16630,18 @@ window.mostrarNivelUp = function(nivel, aoFechar){
         ? () => { if (typeof window.abrirFichaMonstro === 'function') window.abrirFichaMonstro(i); }
         : () => { if (typeof window.abrirFichaMonstroOculto === 'function') window.abrirFichaMonstroOculto(i); };
       grid.appendChild(cel);
-    });
+    };
+    MONSTROS.forEach((m, i) => { if (m.evento) return; _visiveis++; _celBest(m, i); });
+    // secao "Festivos": monstros de evento. Aparecem durante o evento e, depois, so os que o jogador derrotou (ficam pra sempre)
+    const _fest = MONSTROS.map((m, i) => i).filter(i => MONSTROS[i].evento && (derrotados.has(i) || natalAtivo()));
+    if (_fest.length){
+      const _en = typeof idiomaApp === 'function' && idiomaApp() === 'en';
+      const h = document.createElement('div');
+      h.className = 'bestsecao';
+      h.textContent = _en ? 'Festive' : 'Festivos';
+      grid.appendChild(h);
+      _fest.forEach(i => { _visiveis++; _celBest(MONSTROS[i], i); });
+    }
 
     const sub = document.getElementById('bestSub');
     if (sub){
@@ -20921,6 +20937,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     'inv.filtroCons':    { pt:'Consumíveis', en:'Consumables' },
     'inv.filtroTesouro': { pt:'Tesouros', en:'Treasures' },
     'inv.filtroChave':   { pt:'Item-chave', en:'Key items' },
+    'inv.filtroFestivo': { pt:'Festivo', en:'Festive' },
     'inv.mochilaVazia':  { pt:'Mochila vazia', en:'Empty bag' },
     'inv.mochilaVaziaDesc': { pt:'Derrote o monstro do dia para receber espólio. Quanto mais tarefas no dia, melhor o saque.', en:'Defeat today\'s monster to get loot. The more tasks in the day, the better the loot.' },
 

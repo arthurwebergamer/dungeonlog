@@ -7333,3 +7333,8 @@ body.diaDescanso .list{opacity:.45}
 @keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,160px,0)}}
 @keyframes natalNeveB{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,120px,0)}}
 @media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::before,:root[data-tema="natal"] .arena::after{animation:none}}
+
+/* etiqueta "Festivo" (itens e monstros de evento) */
+.cel .fest{position:absolute;left:3px;top:2px;font-size:11px;line-height:1;color:var(--gold);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.cel .fest::before{content:"\2726"}
+.bestsecao{grid-column:1/-1;margin-top:6px;font-family:Silkscreen,ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}

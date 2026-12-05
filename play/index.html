@@ -51,7 +51,7 @@
 // padrao 'grafite' de temaSalvo()).
 try { var _cb=localStorage.getItem('questlog.corBarra.v1'); if(_cb){var _m=document.querySelector('meta[name="theme-color"]'); if(_m)_m.content=_cb; document.documentElement.style.setProperty('--bsBg',_cb);}
    var _t=localStorage.getItem('questlog.tema.v1'), _d=new Date(), _mm=_d.getMonth()+1, _dd=_d.getDate(), _q=(location.search.match(/[?&]natal=([01])/)||[])[1];
-   var _nat=_q?_q==='1':((_mm===12&&_dd>=15)||(_mm===1&&_dd<=6));   // evento de Natal: tema Natal entra no lugar do padrao (1x por temporada); quem escolheu outro tema fica nele
+   var _nat=_q?_q==='1':((_mm===12&&_dd>=10)||(_mm===1&&_dd<=6));   // evento de Natal: tema Natal entra no lugar do padrao (1x por temporada); quem escolheu outro tema fica nele
    if(_nat){ var _s=String(_mm===12?_d.getFullYear():_d.getFullYear()-1); if(localStorage.getItem('questlog.natalTema.v1')!==_s){ localStorage.setItem('questlog.natalTema.v1',_s); if(!_t||_t==='grafite'){ _t='natal'; localStorage.setItem('questlog.tema.v1','natal'); } } }
    else if(_t==='natal'){ _t='grafite'; localStorage.setItem('questlog.tema.v1','grafite'); }
    document.documentElement.setAttribute('data-tema', _t || 'grafite');

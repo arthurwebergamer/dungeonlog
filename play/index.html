@@ -3598,7 +3598,7 @@ window.atualizarDescansoUI = atualizarDescansoUI;
   const ov = () => document.getElementById('natalOverlay');
   const fechar = () => { const o = ov(); if (o) o.classList.remove('on'); };
   const ehEn = () => typeof idiomaApp === 'function' && idiomaApp() === 'en';
-  const caminho = () => ehEn() ? '/en/blog/christmas-event/' : '/blog/evento-de-natal/';
+  const caminho = () => ehEn() ? '/en/blog/christmas-in-dungeonlog/' : '/blog/natal-no-dungeonlog/';
   async function artigo(){
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
     try {
@@ -10638,7 +10638,7 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
     <button type="button" class="edfechar" id="natalFechar" aria-label="Fechar">&#215;</button>
     <div class="edpuxador"></div>
     <div class="natalArtigo" id="natalArtigo"></div>
-    <a class="restOk natalBlog" id="natalBlog" href="https://dungeonlog.weberlabs.com.br/blog/evento-de-natal/" target="_blank" rel="noopener">Abrir no site</a>
+    <a class="restOk natalBlog" id="natalBlog" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/" target="_blank" rel="noopener">Abrir no site</a>
     <button type="button" class="restNao" id="natalOk">Fechar</button>
   </div>
 </div>

@@ -28,6 +28,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/delete-account"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/delete-account"/>
   </url>
+  <url><loc>https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/christmas-in-dungeonlog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/"/>
+  </url>
   <url><loc>https://dungeonlog.weberlabs.com.br/blog/nosso-primeiro-cliente/</loc><lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/nosso-primeiro-cliente/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/our-first-customer/"/>
@@ -58,10 +63,15 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/turn-to-do-list-into-rpg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/transforme-lista-tarefas-rpg/"/>
   </url>
-  <url><loc>https://dungeonlog.weberlabs.com.br/blog/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://dungeonlog.weberlabs.com.br/blog/</loc><lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/"/>
+  </url>
+  <url><loc>https://dungeonlog.weberlabs.com.br/en/blog/christmas-in-dungeonlog/</loc><lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/christmas-in-dungeonlog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/"/>
   </url>
   <url><loc>https://dungeonlog.weberlabs.com.br/en/blog/our-first-customer/</loc><lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/nosso-primeiro-cliente/"/>
@@ -93,7 +103,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/turn-to-do-list-into-rpg/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/transforme-lista-tarefas-rpg/"/>
   </url>
-  <url><loc>https://dungeonlog.weberlabs.com.br/en/blog/</loc><lastmod>2026-12-04</lastmod>
+  <url><loc>https://dungeonlog.weberlabs.com.br/en/blog/</loc><lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://dungeonlog.weberlabs.com.br/blog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dungeonlog.weberlabs.com.br/en/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dungeonlog.weberlabs.com.br/blog/"/>

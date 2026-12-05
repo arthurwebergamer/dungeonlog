@@ -7304,15 +7304,32 @@ body.diaDescanso .list{opacity:.45}
 /* tocha azul no dia de descanso (mesmo sprite da tocha acesa, matiz girado pro azul) */
 .est-tocha-descanso{filter:hue-rotate(190deg) saturate(1.15) brightness(1.05)}
 
-/* EVENTO DE NATAL: neve na arena (so no tema Natal). Uma camada composta (transform), sem repintar. */
+/* EVENTO DE NATAL: neve na arena (so no tema Natal). Duas camadas compostas (transform). O deslocamento de cada ciclo e
+   EXATAMENTE a altura do tile, entao o fim do loop encaixa com o comeco sem salto. */
+:root[data-tema="natal"] .arena::before,
 :root[data-tema="natal"] .arena::after{
-  content:"";position:absolute;left:0;right:0;top:-100%;height:200%;pointer-events:none;z-index:2;
+  content:"";position:absolute;left:0;right:0;pointer-events:none;will-change:transform}
+:root[data-tema="natal"] .arena::after{
+  top:-160px;height:calc(100% + 160px);z-index:2;opacity:.9;
   background-image:
-    radial-gradient(circle,rgba(255,255,255,.9) 0 1.6px,transparent 2.4px),
-    radial-gradient(circle,rgba(255,255,255,.7) 0 1.2px,transparent 2px),
-    radial-gradient(circle,rgba(255,255,255,.55) 0 1px,transparent 1.8px);
-  background-size:97px 131px,61px 83px,37px 53px;
-  background-position:7px 11px,23px 41px,3px 29px;
-  animation:natalNeve 14s linear infinite;will-change:transform;opacity:.85}
-@keyframes natalNeve{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,50%,0)}}
-@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::after{animation:none}}
+    radial-gradient(circle,#fff 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,#fff 0 1.3px,transparent 2.1px),
+    radial-gradient(circle,#fff 0 1.7px,transparent 2.5px),
+    radial-gradient(circle,#fff 0 1.1px,transparent 1.9px),
+    radial-gradient(circle,#fff 0 1.5px,transparent 2.3px);
+  background-size:120px 160px;
+  background-position:14px 22px,71px 58px,104px 96px,38px 121px,89px 143px;
+  animation:natalNeveA 9s linear infinite}
+:root[data-tema="natal"] .arena::before{
+  top:-120px;height:calc(100% + 120px);z-index:1;opacity:.55;
+  background-image:
+    radial-gradient(circle,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle,#fff 0 1px,transparent 1.7px),
+    radial-gradient(circle,#fff 0 .9px,transparent 1.5px),
+    radial-gradient(circle,#fff 0 1px,transparent 1.7px);
+  background-size:90px 120px;
+  background-position:9px 17px,52px 49px,77px 88px,30px 105px;
+  animation:natalNeveB 14s linear infinite}
+@keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,160px,0)}}
+@keyframes natalNeveB{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,120px,0)}}
+@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::before,:root[data-tema="natal"] .arena::after{animation:none}}

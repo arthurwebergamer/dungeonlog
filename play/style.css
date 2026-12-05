@@ -7324,3 +7324,9 @@ body.diaDescanso .list{opacity:.45}
 .cel .fest{position:absolute;left:3px;top:2px;font-size:11px;line-height:1;color:var(--gold);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.6)}
 .cel .fest::before{content:"\2726"}
 .bestsecao{grid-column:1/-1;margin-top:6px;font-family:Silkscreen,ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+
+/* aviso do evento de Natal */
+.natalSprites{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.natalSprites img{width:56px;height:56px;image-rendering:pixelated}
+.natalTexto{margin:0 0 14px;text-align:center;color:var(--muted);font:400 14px/1.45 'Outfit',sans-serif}
+.natalBlog{text-align:center;text-decoration:none;box-sizing:border-box;background:var(--accent)}

@@ -138,7 +138,7 @@ html{background:var(--bsBg,#282828)}
 <body>
 <div id="bootSplash"><div class="bsPalco"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAEj0lEQVR42s2YX0hbZxjGf4lBaGv8F42mGDJHZqI4sWqFVrwYzuKEteLY6KAUXL0pFNYWBqXQsu1idAwyh0Jv5kXHmIowulrE4TYoo1okSyUVTVxIK5GlxhoTyCCtbdyF/Q7n5H/Ui30g5nvyvud7zvM+75fzHfifDNVektWa/G3xOfbyxd6ulcui8X8Al08bUn4vJ7pviqg1+dtiUTFso36JiG3Uj5yYHMtGrbxcSjC7EOFYvZaWJj2tHU2UxIIAtDTpMenUHKvX0nOmnQJNlMOGQ5h0amYXImzHXn2xJ0Xk0sar0dKkp6rOwuqiO+G/3RFQKJKNj1SZSAgCLU16AKrqLACUGI6z6Z9J+VlOKJsyqTJ5Ip5A/MJiDiQltrroBsDuCKQlk9IjKnXe57MLEUw6Nf/4/6VAE6WwvExaNBrxSbHRiE8xP6A1ckBrJBrxUVheRmF5GQWaaFrPaLIxq/CDuGtBJt2QK5LKM1nvI6I08rIkI1NiOC7N48tWVWeRyivfc7JSRB4oSIhay5VZXXTzdkefYi4fopPkN3L5tTJqTf623Ct56bql50x7UhJyyd94U0004pPmwksAheVlrC66+ePXJQ4bDgGk3F80qUoCcPvHPxU+iScRP796fYivvryQQLqlSZ+0lTN6xDbqVwTLfSJfNNn86vUh7I5AgoriRlK1cIIiIkCUKJkSzoCF0xcGAQs43Hw99BMA730klN7BBRG7I6C4TrJ9JKv2FbKKO1/frqG7u5vJyUnMFc+kuMHBQQkvVy1LZdqXxwC7I8D5vms4lws533cNAINhx0MTExOKWDEX38vz5B7ZFRHbqJ/h8REFptVqOWh8zq27Awr81t0BDhqfo9VqFfjw+EjazSwjEZF84/ud7tlYWdqpcXiGsqNblB3dUsQLLBaeUcSL/HRksnowEsa90t/OuQ8/psRYQZG+NGV8OBBk07fG8PiIRCLTw1HWRBobGgDoai2ip7URnamWEmNF4m+Mb42NlSVuz80zNRcGYN7pzEhEk60anR3v8NfDh8x5AOZhbj5t3pxHRWlpMc1HjjDvdCZs6TkRESQ+u/Qp/ec+4YbFSmdnJ8vPdACEQsGEnOJiUbIg09PTeNwuAL759ru0ZDIqcqW/nZ7aGGaLFY/bhWrrIqHQAMXFpdTW1iXE+/1PCYWCqLYu4nG7MFusfFAbI6+/XfLLro8Tzb29xMIzeL1eQut2tNYxadF4EgBa6xihdTter5dYeIbm3t79O9eEA0Hu3bEBEHk0y6vKm1SfHMPlPMGD30txOU9QfXKMV5U3iTyaBeDeHRvhQHDv5xrRLV2tRQBMzYWJVJt5t6Wav6faAGg765Hi7/9gBuCtrvv8Zn9MwWOPIjdd92T1WyPaUD7ev7RJcGODQGBNwtrOQqlOh2spfe6uicSPlSderK+NuvLEK+F6fYUMy+0onNUBq7GhgXmnU8LNp3qprC8G4OlCSMLlmOeXnyVcnp+qNGnNKpKSXURvqkFvqgGQFpVjmfL3/FpCqGQ+1asgkQzL5VXFrt5pxB8HYi9fqJJhuVzzP8I/dIxkYyj2AAAAAElFTkSuQmCC" alt=""><div class="bsSombra"></div></div><span id="bootSplashTxt">Carregando a masmorra...</span></div>
 <script>try{if(!/^pt/i.test(navigator.language||"pt"))document.getElementById("bootSplashTxt").textContent="Loading the dungeon..."}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=448">
+<link rel="stylesheet" href="style.css?v=449">
 <script>
 // A abertura so sai quando (1) a pagina inteira ja foi lida (DOMContentLoaded) e o 1o quadro do app foi pintado (sair antes mostrava um flash
 // cinza vazio e depois a tela de login por baixo, visto em video de teste) E (2) quem ja tinha sessao neste aparelho teve login confirmado e o
@@ -3586,6 +3586,44 @@ window.atualizarDescansoUI = atualizarDescansoUI;
     if (t.closest('#restOk')){ window.definirDescanso(null, true); fechar(); render(); }
     else if (t.closest('#restNao') || t.closest('#restFechar') || t.id === 'restOverlay') fechar();
   });
+})();
+
+// AVISO DO EVENTO DE NATAL: uma vez por temporada, com link pro artigo do blog. Espera o app principal aparecer (botao Descansar visivel)
+// e nenhuma folha aberta; tenta por ate ~90s.
+(function(){
+  const CH = 'questlog.natalAviso.v1';
+  const ano = () => { const d = new Date(); return String(d.getMonth() + 1 === 12 ? d.getFullYear() : d.getFullYear() - 1); };
+  const visto = () => { try { return localStorage.getItem(CH) === ano(); } catch(e){ return false; } };
+  const marcar = () => { try { localStorage.setItem(CH, ano()); } catch(e){} };
+  const ov = () => document.getElementById('natalOverlay');
+  const fechar = () => { const o = ov(); if (o) o.classList.remove('on'); marcar(); };
+  function mostrar(){
+    const en = typeof idiomaApp === 'function' && idiomaApp() === 'en';
+    document.getElementById('natalTitulo').textContent = en ? 'Christmas event' : 'Evento de Natal';
+    document.getElementById('natalTexto').textContent = en
+      ? 'Until Jan 6: free Christmas theme, 4 rare Christmas monsters and 6 festive items you keep forever.'
+      : 'Até 6 de janeiro: tema de Natal grátis, 4 monstros natalinos raros e 6 itens festivos que ficam com você.';
+    document.getElementById('natalBlog').textContent = en ? 'See more on the blog' : 'Ver mais no blog';
+    document.getElementById('natalBlog').href = en ? 'https://dungeonlog.weberlabs.com.br/en/blog/christmas-event/' : 'https://dungeonlog.weberlabs.com.br/blog/evento-de-natal/';
+    document.getElementById('natalOk').textContent = en ? 'Close' : 'Fechar';
+    document.getElementById('natalSprites').innerHTML = MONSTROS.filter(m => m.evento === 'natal').map(m => '<img src="' + m.img + '" alt="">').join('');
+    ov().classList.add('on');
+    marcar();
+  }
+  function tentar(n){
+    if (!natalAtivo() || visto()) return;
+    const rb = document.getElementById('restbtn');
+    const livre = rb && rb.offsetParent !== null && !document.querySelector('.edov.on') && !document.body.classList.contains('tourAberto');
+    if (livre) return mostrar();
+    if (n < 45) setTimeout(() => tentar(n + 1), 2000);
+  }
+  document.addEventListener('click', function(e){
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest('#natalOk') || t.closest('#natalFechar') || t.id === 'natalOverlay') fechar();
+    else if (t.closest('#natalBlog')) marcar();
+  });
+  window.mostrarAvisoNatal = mostrar;
+  setTimeout(() => tentar(0), 3000);
 })();
 
 // 0 a 1 -- quanto falta pro PROXIMO estagio. No estagio 4 (ultimo, sem
@@ -10555,6 +10593,17 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
      Nao altera nenhum handler: espelha a classe .on por MutationObserver.
      ===================================================================== -->
 
+<div class="edov" id="natalOverlay">
+  <div class="edsheet" id="natalSheet">
+    <button type="button" class="edfechar" id="natalFechar" aria-label="Fechar">&#215;</button>
+    <div class="edpuxador"></div>
+    <div class="natalSprites" id="natalSprites"></div>
+    <div class="edtitulo" id="natalTitulo">Evento de Natal</div>
+    <p class="natalTexto" id="natalTexto"></p>
+    <a class="restOk natalBlog" id="natalBlog" href="https://dungeonlog.weberlabs.com.br/blog/evento-de-natal/" target="_blank" rel="noopener">Ver no blog</a>
+    <button type="button" class="restNao" id="natalOk">Fechar</button>
+  </div>
+</div>
 <div class="edov" id="restOverlay">
   <div class="edsheet" id="restSheet">
     <button type="button" class="edfechar" id="restFechar" aria-label="Fechar">&#215;</button>

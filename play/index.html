@@ -12941,6 +12941,14 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
     const fim = () => { if (typeof cb === 'function') cb(); };
     const arena = document.querySelector('.arena'), hero = $('heroSprite'), mob = $('mobSprite'), fill = $('hpfill'), num = $('hpnum');
     if (!arena || !hero || !mob || !fill || !num || !info || !largadas || !largadas.length || arena.getBoundingClientRect().width === 0 || document.hidden){ if (window._fimEscapada) window._fimEscapada(); fim(); return; }
+    // a virada de dia roda no boot: espera as telas de abertura/loading saidas antes de reencenar (senao o som toca por tras delas e a animacao e perdida)
+    const coberta = () => !!($('bootSplash') || $('aguardandoSessaoOverlay') || document.querySelector('#loadingMasmorra.on') || document.querySelector('#intro:not(.off)'));
+    if (coberta()){
+      let t = 0;
+      while (coberta() && t < 30000 && !document.hidden){ await sleep(100); t += 100; }
+      if (t >= 30000 || document.hidden){ if (window._fimEscapada) window._fimEscapada(); fim(); return; }
+      await sleep(450);   // deixa o fade da abertura (.3s) terminar
+    }
     const N = largadas.length, vMax = info.vidaMax;
     const pintaBarra = v => {
       const pct = vMax > 0 ? v / vMax * 100 : 0;

@@ -7325,8 +7325,14 @@ body.diaDescanso .list{opacity:.45}
 .cel .fest::before{content:"\2726"}
 .bestsecao{grid-column:1/-1;margin-top:6px;font-family:Silkscreen,ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 
-/* aviso do evento de Natal */
+/* aviso do evento de Natal (mostra o artigo do blog) */
+#natalSheet{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.natalArtigo{color:var(--text);font:400 14px/1.55 'Outfit',sans-serif}
+.natalArtigo img.capa{display:block;width:100%;height:auto;border-radius:10px;margin:2px 0 10px}
+.natalArtigo h1{font:600 19px/1.25 'Outfit',sans-serif;margin:0 0 8px}
+.natalArtigo h2{font:600 15px/1.3 'Outfit',sans-serif;margin:14px 0 4px;color:var(--gold)}
+.natalArtigo p,.natalArtigo ul{margin:0 0 8px;color:var(--muted)}
+.natalArtigo a{color:var(--gold)}
 .natalSprites{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
 .natalSprites img{width:56px;height:56px;image-rendering:pixelated}
-.natalTexto{margin:0 0 14px;text-align:center;color:var(--muted);font:400 14px/1.45 'Outfit',sans-serif}
-.natalBlog{text-align:center;text-decoration:none;box-sizing:border-box;background:var(--accent)}
+.natalBlog{text-align:center;text-decoration:none;box-sizing:border-box;background:var(--accent);margin-top:12px}

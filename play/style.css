@@ -1504,11 +1504,11 @@
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
   }
   :root[data-tema="natal"]{
-    --bg:#0F1D17; --panel:#17291F; --panel-2:#1E3528; --panel-3:#27432F;
-    --line:#3E6B4E; --text:#F4F1E6; --muted:#B8CFBE; --dim:#7E9D87;
-    --accent:#E5473F; --accent-dim:#4A1C1F;
-    --gold:#F2C14E; --blood:#E5473F; --mobname:#F2C14E; --sel-bg:#4A1C1F; --poco:#0A140F;
-    --arena-1:#33503F; --arena-2:#25402F; --arena-3:#172A1F; --xp2:#F2C14E;
+    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
+    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
+    --accent:#B8262C; --accent-dim:#6F0F11;
+    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
+    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
   }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
@@ -3560,11 +3560,11 @@
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
   }
   :root[data-tema="natal"]{
-    --bg:#0F1D17; --panel:#17291F; --panel-2:#1E3528; --panel-3:#27432F;
-    --line:#3E6B4E; --text:#F4F1E6; --muted:#B8CFBE; --dim:#7E9D87;
-    --accent:#E5473F; --accent-dim:#4A1C1F;
-    --gold:#F2C14E; --blood:#E5473F; --mobname:#F2C14E; --sel-bg:#4A1C1F; --poco:#0A140F;
-    --arena-1:#33503F; --arena-2:#25402F; --arena-3:#172A1F; --xp2:#F2C14E;
+    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
+    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
+    --accent:#B8262C; --accent-dim:#6F0F11;
+    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
+    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
   }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
@@ -7306,33 +7306,19 @@ body.diaDescanso .list{opacity:.45}
 
 /* EVENTO DE NATAL: neve na arena (so no tema Natal). Duas camadas compostas (transform). O deslocamento de cada ciclo e
    EXATAMENTE a altura do tile, entao o fim do loop encaixa com o comeco sem salto. */
-:root[data-tema="natal"] .arena::before,
 :root[data-tema="natal"] .arena::after{
   content:"";position:absolute;left:0;right:0;pointer-events:none;will-change:transform}
 :root[data-tema="natal"] .arena::after{
-  top:-160px;height:calc(100% + 160px);z-index:2;opacity:.9;
+  top:-200px;height:calc(100% + 200px);z-index:2;opacity:.55;
   background-image:
-    radial-gradient(circle,#fff 0 1.7px,transparent 2.5px),
-    radial-gradient(circle,#fff 0 1.3px,transparent 2.1px),
-    radial-gradient(circle,#fff 0 1.7px,transparent 2.5px),
-    radial-gradient(circle,#fff 0 1.1px,transparent 1.9px),
-    radial-gradient(circle,#fff 0 1.5px,transparent 2.3px);
-  background-size:120px 160px;
-  background-position:14px 22px,71px 58px,104px 96px,38px 121px,89px 143px;
-  animation:natalNeveA 9s linear infinite}
-:root[data-tema="natal"] .arena::before{
-  top:-120px;height:calc(100% + 120px);z-index:1;opacity:.55;
-  background-image:
-    radial-gradient(circle,#fff 0 1px,transparent 1.7px),
-    radial-gradient(circle,#fff 0 1px,transparent 1.7px),
-    radial-gradient(circle,#fff 0 .9px,transparent 1.5px),
-    radial-gradient(circle,#fff 0 1px,transparent 1.7px);
-  background-size:90px 120px;
-  background-position:9px 17px,52px 49px,77px 88px,30px 105px;
-  animation:natalNeveB 14s linear infinite}
-@keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,160px,0)}}
-@keyframes natalNeveB{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,120px,0)}}
-@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::before,:root[data-tema="natal"] .arena::after{animation:none}}
+    radial-gradient(circle,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle,#fff 0 1.2px,transparent 2px);
+  background-size:200px 200px;
+  background-position:24px 30px,118px 96px,170px 160px;
+  animation:natalNeveA 14s linear infinite}
+@keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,200px,0)}}
+@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::after{animation:none}}
 
 /* etiqueta "Festivo" (itens e monstros de evento) */
 .cel .fest{position:absolute;left:3px;top:2px;font-size:11px;line-height:1;color:var(--gold);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.6)}

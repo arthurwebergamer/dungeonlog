@@ -3144,7 +3144,7 @@ function mostrarPoofMonstro(){
 window.mostrarPoofMonstro = mostrarPoofMonstro;
 
 // MORTE DO MONSTRO: o proprio sprite pisca branco (classe .shake que ja existia), depois se quebra em blocos de 4x4 px do sprite
-// que saem do centro, sobem, caem e somem, em passos (pixel art, mesmo ritmo dos cortes do ataque). Os blocos de dentro saem
+// que saem do centro, sobem, caem e somem, em movimento suave e rapido (~0,6 s). Os blocos de dentro saem
 // primeiro. Sem asset novo: usa a imagem do monstro do dia. Quem restaura mob.style.opacity continua sendo mostrarBauEContadores().
 function mostrarShatterMonstro(){
   const arena = document.querySelector('.arena');
@@ -3181,13 +3181,12 @@ function mostrarShatterMonstro(){
       const dist = (7 + len * .5 + rnd(0, 9)) * S, dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * .8;
       const lift = rnd(5, 11) * S, fall = rnd(8, 18) * S, rot = (Math.random() < .5 ? -1 : 1) * 90 * (1 + Math.floor(Math.random() * 2));
       d.animate([
-        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, easing:'steps(5,end)'},
-        {transform:'translate(' + dx * .7 + 'px,' + (dy * .7 - lift) + 'px) rotate(' + rot * .6 + 'deg) scale(1)', opacity:1, offset:.42, easing:'steps(5,end)'},
-        {transform:'translate(' + dx * .92 + 'px,' + (dy * .92 + fall * .5) + 'px) rotate(' + rot * .9 + 'deg) scale(.8)', opacity:1, offset:.75, easing:'steps(3,end)'},
+        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, easing:'ease-out'},
+        {transform:'translate(' + dx * .7 + 'px,' + (dy * .7 - lift) + 'px) rotate(' + rot * .6 + 'deg) scale(1)', opacity:1, offset:.4, easing:'ease-in'},
         {transform:'translate(' + dx + 'px,' + (dy + fall) + 'px) rotate(' + rot + 'deg) scale(.35)', opacity:0}
-      ], {duration: 800 + rnd(0, 200), delay: len * 14, fill:'forwards'});
+      ], {duration: 480 + rnd(0, 120), delay: len * 8, fill:'forwards'});
     }
-    setTimeout(() => box.remove(), 1700);
+    setTimeout(() => box.remove(), 1200);
   }, reduzido ? 0 : 90);
 }
 window.mostrarShatterMonstro = mostrarShatterMonstro;

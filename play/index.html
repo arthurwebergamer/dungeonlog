@@ -2039,7 +2039,7 @@ html{background:var(--bsBg,#282828)}
 
 <div class="toast" id="toast"></div>
 
-<script src="assets.js?v=324"></script>
+<script src="assets.js?v=325"></script>
 <script>
 // ---------- namespace por conta (localStorage) ----------
 // Movido pro topo do arquivo de proposito: CHAVE_DIA/lerOffsetDia(), bem
@@ -5669,6 +5669,13 @@ function _carregarBase(){
     if (d.equipado && typeof d.equipado === 'object') equipado = Object.assign(equipado, d.equipado);
     // catalogo base cresceu (Natal: +6 itens, de 319 pra 325): ids de variantes (>= baseN antigo) andam junto. Save sem baseN = antes do Natal (319).
     const _bn = Number.isInteger(d.baseN) ? d.baseN : 319;
+    // PROTECAO: save gravado por um catalogo MAIOR que este (ex.: index velho em cache + assets novo, ou rollback de versao).
+    // Nada de limpar inventario nem regravar o save: so le. Evita perder item por catalogo defasado.
+    if (_bn > BASE_N){
+      window.__bloquearSalvar = true;
+      console.warn('catalogo desatualizado (save baseN ' + _bn + ' > ' + BASE_N + '): save protegido, recarregue o app');
+      return true;
+    }
     if (_bn !== BASE_N && _bn < BASE_N){
       const dl = BASE_N - _bn, mv = id => (typeof id === 'number' && id >= _bn) ? id + dl : id;
       inventario.forEach(sl => { if (sl) sl.id = mv(sl.id); });

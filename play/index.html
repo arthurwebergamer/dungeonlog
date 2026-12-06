@@ -32,8 +32,8 @@
      travar (nao falhar), a pagina fica preta ate o timeout do navegador.
      media=print + onload troca pra all = carrega sem bloquear o render
      (display=swap ja mostra o texto com fonte do sistema ate a fonte chegar). -->
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <!-- v4.24x (bug relatado pelo usuario: loading "masmorra" aparecendo
      pequeno/inline no canto em vez de tela cheia -- CSS local confirmado
      100% correto via computed style (position:fixed, z-index:10000,
@@ -50,11 +50,15 @@
 // data-tema ANTES do style.css pintar a primeira vez (mesma chave e mesmo
 // padrao 'grafite' de temaSalvo()).
 try { var _cb=localStorage.getItem('questlog.corBarra.v1'); if(_cb){var _m=document.querySelector('meta[name="theme-color"]'); if(_m)_m.content=_cb; document.documentElement.style.setProperty('--bsBg',_cb);}
-   document.documentElement.setAttribute('data-tema', localStorage.getItem('questlog.tema.v1') || 'grafite');
+   var _t=localStorage.getItem('questlog.tema.v1'), _d=new Date(), _mm=_d.getMonth()+1, _dd=_d.getDate(), _q=(location.search.match(/[?&]natal=([01])/)||[])[1];
+   var _nat=_q?_q==='1':((_mm===12&&_dd>=10)||(_mm===1&&_dd<=6));   // evento de Natal: tema Natal entra no lugar do padrao (1x por temporada); quem escolheu outro tema fica nele
+   if(_nat){ var _s=String(_mm===12?_d.getFullYear():_d.getFullYear()-1); if(localStorage.getItem('questlog.natalTema.v1')!==_s){ localStorage.setItem('questlog.natalTema.v1',_s); if(!_t||_t==='grafite'){ _t='natal'; localStorage.setItem('questlog.tema.v1','natal'); } } }
+   else if(_t==='natal'){ _t='grafite'; localStorage.setItem('questlog.tema.v1','grafite'); }
+   document.documentElement.setAttribute('data-tema', _t || 'grafite');
    var _c=localStorage.getItem('questlog.crt.v1'); if (_c==='1' || (_c===null && localStorage.getItem('questlog.crtAviso.v1')==='1')) document.documentElement.setAttribute('data-crt', '1'); }
 catch(e){ document.documentElement.setAttribute('data-tema', 'grafite'); }
 </script>
-<link rel="preload" href="sheet.png?v=1" as="image">
+<link rel="preload" href="sheet.png?v=2" as="image">
 <!-- TELA DE ABERTURA (feedback de testador: "tela preta ~10s no 1o uso"). No 1o uso o app nao tem tela de loading
      (aparelho que nunca logou sai antes de agenda-la) e o style.css (grande) bloqueava a 1a pintura. Agora o CSS e' carregado
      DENTRO do <body>, logo depois da abertura: o que vem antes dele pinta na hora; scripts depois dele esperam o CSS (nada muda pro app). -->
@@ -134,7 +138,7 @@ html{background:var(--bsBg,#282828)}
 <body>
 <div id="bootSplash"><div class="bsPalco"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAEj0lEQVR42s2YX0hbZxjGf4lBaGv8F42mGDJHZqI4sWqFVrwYzuKEteLY6KAUXL0pFNYWBqXQsu1idAwyh0Jv5kXHmIowulrE4TYoo1okSyUVTVxIK5GlxhoTyCCtbdyF/Q7n5H/Ui30g5nvyvud7zvM+75fzHfifDNVektWa/G3xOfbyxd6ulcui8X8Al08bUn4vJ7pviqg1+dtiUTFso36JiG3Uj5yYHMtGrbxcSjC7EOFYvZaWJj2tHU2UxIIAtDTpMenUHKvX0nOmnQJNlMOGQ5h0amYXImzHXn2xJ0Xk0sar0dKkp6rOwuqiO+G/3RFQKJKNj1SZSAgCLU16AKrqLACUGI6z6Z9J+VlOKJsyqTJ5Ip5A/MJiDiQltrroBsDuCKQlk9IjKnXe57MLEUw6Nf/4/6VAE6WwvExaNBrxSbHRiE8xP6A1ckBrJBrxUVheRmF5GQWaaFrPaLIxq/CDuGtBJt2QK5LKM1nvI6I08rIkI1NiOC7N48tWVWeRyivfc7JSRB4oSIhay5VZXXTzdkefYi4fopPkN3L5tTJqTf623Ct56bql50x7UhJyyd94U0004pPmwksAheVlrC66+ePXJQ4bDgGk3F80qUoCcPvHPxU+iScRP796fYivvryQQLqlSZ+0lTN6xDbqVwTLfSJfNNn86vUh7I5AgoriRlK1cIIiIkCUKJkSzoCF0xcGAQs43Hw99BMA730klN7BBRG7I6C4TrJ9JKv2FbKKO1/frqG7u5vJyUnMFc+kuMHBQQkvVy1LZdqXxwC7I8D5vms4lws533cNAINhx0MTExOKWDEX38vz5B7ZFRHbqJ/h8REFptVqOWh8zq27Awr81t0BDhqfo9VqFfjw+EjazSwjEZF84/ud7tlYWdqpcXiGsqNblB3dUsQLLBaeUcSL/HRksnowEsa90t/OuQ8/psRYQZG+NGV8OBBk07fG8PiIRCLTw1HWRBobGgDoai2ip7URnamWEmNF4m+Mb42NlSVuz80zNRcGYN7pzEhEk60anR3v8NfDh8x5AOZhbj5t3pxHRWlpMc1HjjDvdCZs6TkRESQ+u/Qp/ec+4YbFSmdnJ8vPdACEQsGEnOJiUbIg09PTeNwuAL759ru0ZDIqcqW/nZ7aGGaLFY/bhWrrIqHQAMXFpdTW1iXE+/1PCYWCqLYu4nG7MFusfFAbI6+/XfLLro8Tzb29xMIzeL1eQut2tNYxadF4EgBa6xihdTter5dYeIbm3t79O9eEA0Hu3bEBEHk0y6vKm1SfHMPlPMGD30txOU9QfXKMV5U3iTyaBeDeHRvhQHDv5xrRLV2tRQBMzYWJVJt5t6Wav6faAGg765Hi7/9gBuCtrvv8Zn9MwWOPIjdd92T1WyPaUD7ev7RJcGODQGBNwtrOQqlOh2spfe6uicSPlSderK+NuvLEK+F6fYUMy+0onNUBq7GhgXmnU8LNp3qprC8G4OlCSMLlmOeXnyVcnp+qNGnNKpKSXURvqkFvqgGQFpVjmfL3/FpCqGQ+1asgkQzL5VXFrt5pxB8HYi9fqJJhuVzzP8I/dIxkYyj2AAAAAElFTkSuQmCC" alt=""><div class="bsSombra"></div></div><span id="bootSplashTxt">Carregando a masmorra...</span></div>
 <script>try{if(!/^pt/i.test(navigator.language||"pt"))document.getElementById("bootSplashTxt").textContent="Loading the dungeon..."}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=444">
+<link rel="stylesheet" href="style.css?v=457">
 <script>
 // A abertura so sai quando (1) a pagina inteira ja foi lida (DOMContentLoaded) e o 1o quadro do app foi pintado (sair antes mostrava um flash
 // cinza vazio e depois a tela de login por baixo, visto em video de teste) E (2) quem ja tinha sessao neste aparelho teve login confirmado e o
@@ -555,6 +559,7 @@ html{background:var(--bsBg,#282828)}
       <button data-f="cons" data-i18n="inv.filtroCons">Consumíveis</button>
       <button data-f="tesouro" data-i18n="inv.filtroTesouro">Tesouros</button>
       <button data-f="chave" data-i18n="inv.filtroChave">Item-chave</button>
+      <button data-f="festivo" id="invFiltroFestivo" data-i18n="inv.filtroFestivo" style="display:none">Festivo</button>
     </div>
 
     <div class="invfiltros invsub" id="invSubFiltros" style="display:none"></div>
@@ -2904,7 +2909,9 @@ function dispararVitoriaDoDia(doDia, nivelAntes, xpGanho, moedasGanhas){
   // captura a posicao do monstro ANTES de render() (mais abaixo) trocar
   // a visual pro estado "derrotado" e escondê-lo -- se pedir isso DEPOIS
   // do render(), o sprite ja nao esta mais visivel/no lugar certo.
-  if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro();
+  // morte do monstro: ele se despedaca em pixels (mostrarShatterMonstro). ?explosao=antiga volta a nuvem de fumaca (pra comparar).
+  if (/[?&]explosao=antiga/.test(location.search)){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); }
+  else if (typeof mostrarShatterMonstro === 'function') mostrarShatterMonstro();
 
   // resto da funcao (render() -- troca a visual pro estado "derrotado",
   // mostrando o bau, atualiza os contadores) empacotado numa funcao a
@@ -3140,6 +3147,54 @@ function mostrarPoofMonstro(){
   setTimeout(removerUmaVez, 700);
 }
 window.mostrarPoofMonstro = mostrarPoofMonstro;
+
+// MORTE DO MONSTRO: o proprio sprite pisca branco (classe .shake que ja existia), depois se quebra em blocos de 4x4 px do sprite
+// que saem do centro, sobem, caem e somem, em movimento suave e rapido (~0,6 s). Os blocos de dentro saem
+// primeiro. Sem asset novo: usa a imagem do monstro do dia. Quem restaura mob.style.opacity continua sendo mostrarBauEContadores().
+function mostrarShatterMonstro(){
+  const arena = document.querySelector('.arena');
+  const mob = document.getElementById('mobSprite');
+  const img = mob && mob.querySelector('.mobimg');
+  if (!arena || !mob || !img || !img.naturalWidth){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); return; }
+  const ar = arena.getBoundingClientRect(), r = img.getBoundingClientRect();
+  const W = r.width, S = W / 32, B = 4, src = img.src;
+  let dados;
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, 32, 32); dados = x.getImageData(0, 0, 32, 32).data;
+  } catch(e){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); return; }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  mob.classList.add('shake');                       // flash branco
+  const reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    mob.classList.remove('shake');
+    mob.style.opacity = '0';
+    const box = document.createElement('div');
+    box.className = 'shatter-box';
+    box.style.cssText = 'left:' + (r.left - ar.left) + 'px;top:' + (r.top - ar.top) + 'px;width:' + W + 'px;height:' + r.height + 'px';
+    arena.appendChild(box);
+    for (let by = 0; by < 32; by += B) for (let bx = 0; bx < 32; bx += B){
+      let on = 0;
+      for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) if (dados[(y * 32 + x) * 4 + 3] > 40) on++;
+      if (!on) continue;
+      const d = document.createElement('div');
+      d.className = 'shatter-blk';
+      d.style.cssText = 'left:' + bx * S + 'px;top:' + by * S + 'px;width:' + B * S + 'px;height:' + B * S + 'px;background-image:url(' + src + ');background-size:' + W + 'px ' + W + 'px;background-position:' + (-bx * S) + 'px ' + (-by * S) + 'px';
+      box.appendChild(d);
+      if (reduzido){ d.animate([{opacity:1},{opacity:0}], {duration:300, fill:'forwards'}); continue; }
+      const cx = bx + B / 2 - 16, cy = by + B / 2 - 16, len = Math.hypot(cx, cy) || 1, ang = Math.atan2(cy, cx) + rnd(-.45, .45);
+      const dist = (7 + len * .5 + rnd(0, 9)) * S, dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * .8;
+      const lift = rnd(5, 11) * S, fall = rnd(8, 18) * S, rot = (Math.random() < .5 ? -1 : 1) * 90 * (1 + Math.floor(Math.random() * 2));
+      d.animate([
+        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, easing:'ease-out'},
+        {transform:'translate(' + dx * .7 + 'px,' + (dy * .7 - lift) + 'px) rotate(' + rot * .6 + 'deg) scale(1)', opacity:1, offset:.4, easing:'ease-in'},
+        {transform:'translate(' + dx + 'px,' + (dy + fall) + 'px) rotate(' + rot + 'deg) scale(.35)', opacity:0}
+      ], {duration: 480 + rnd(0, 120), delay: len * 8, fill:'forwards'});
+    }
+    setTimeout(() => box.remove(), 1200);
+  }, reduzido ? 0 : 90);
+}
+window.mostrarShatterMonstro = mostrarShatterMonstro;
 let nomeHeroi = nomePadraoHeroi();
 let ultimoGanho = 0;
 let _vitoriaCelebrada = false; // pedido do usuario (27/08): tela de vitoria "muito simples" -- controla o disparo unico do efeito de celebracao, ver celebrarVitoria()
@@ -3384,8 +3439,9 @@ window.EQ_BB = {"23":[3,3,31,31],"24":[6,1,25,30],"25":[1,5,28,30],"26":[1,1,30,
 window.ARMA_ESCURA = new Set([1,5,10,11,12,14,15,16,18,19,20,108,109,112,122,123,125,126,128,132,133,134,139,140,149,153,162,163,164,165,166,167,168,171,174,175,177]);
 window.ARMA_AJUSTE = {164:[1.5,-1.5],165:[1.5,0],169:[4,0]};   // id da arma -> [dx,dy]; ajuste fino depois da medicao automatica
 window.ARMA_GRIP = {"0":[8.1,23.1],"1":[7.6,23.4],"2":[5.7,25.5],"3":[11.5,21.5],"4":[6.2,26.4],"5":[7.4,21.6],"6":[4,24.8],"7":[5.4,27.1],"8":[4.8,25.2],"9":[12.6,25.9],"10":[5,25],"11":[7.6,23.4],"12":[6.2,21.1],"14":[7.6,23.4],"15":[6,23.1],"16":[6.1,24.9],"17":[7.9,21.5],"18":[4.3,27.3],"19":[3.7,26.9],"20":[6.1,24.7],"21":[9,22.2],"100":[5.2,24.7],"101":[7.7,24.1],"102":[5.8,28.1],"106":[8.4,22.9],"107":[9.6,21.5],"108":[8.4,22.6],"109":[3.5,27.8],"110":[6.2,26.4],"111":[14.2,25.4],"112":[7.1,24.1],"113":[7.5,21.2],"114":[11.8,21.4],"115":[6.9,24.2],"116":[4.7,26.3],"117":[6.8,25.5],"118":[8.4,25.2],"119":[8.3,23.8],"120":[6.3,25.7],"121":[5.7,25.4],"122":[5.1,28.7],"123":[4.6,24.7],"124":[7.9,22.3],"125":[7.8,24.4],"126":[6.2,22.9],"127":[5,26.1],"128":[7,24.2],"129":[5.4,25.8],"130":[9.6,21.3],"131":[5.7,27.3],"132":[8.4,22.8],"133":[4.5,27],"134":[5.2,20.8],"135":[6.6,25.3],"136":[7.5,21.2],"137":[6.5,25.2],"138":[5.4,23.6],"139":[6.1,24.9],"140":[4.8,25.5],"141":[4.9,26.2],"142":[5.3,26.7],"143":[4.9,25.7],"144":[4.5,27],"145":[4.2,27.7],"146":[6.6,24],"147":[5.4,24.9],"148":[6.1,25],"149":[4.7,26.3],"150":[5.5,23.9],"151":[7.5,21.2],"152":[4.7,22.4],"153":[5.5,25.7],"154":[5.4,29],"155":[6.7,27.7],"156":[7.9,21.5],"157":[5.2,23.7],"158":[5.4,26.1],"160":[4.8,26.6],"161":[6.8,24.4],"162":[6.7,24.2],"163":[6.5,25.9],"164":[7.1,23.9],"165":[11.5,26.1],"166":[5.8,25.2],"167":[6.4,24.5],"168":[6.7,22.3],"169":[8.1,24.5],"170":[6.5,24.9],"171":[6.7,26],"172":[4.7,27.3],"173":[6.2,25.8],"174":[5.4,26.1],"175":[8.2,22.4],"176":[6.1,25.1],"177":[6.8,25.4],"178":[4.3,26.9]};
+window.EQ_BB[322] = window.EQ_BB[36]; window.ARMA_GRIP[320] = window.ARMA_GRIP[108];   // Natal: escudo de guirlanda ~ Escudo Redondo; bengala ~ Bordao
 function estiloArma(sp, s){   // proprio: o script da sheet (estiloSprite) carrega depois deste
-  const COLS = 16, ROWS = 27, c = sp % COLS, r = Math.floor(sp / COLS);
+  const COLS = 16, ROWS = 28, c = sp % COLS, r = Math.floor(sp / COLS);
   return 'width:'+s+'px;height:'+s+'px;background-size:'+(COLS*s)+'px '+(ROWS*s)+'px;background-position:-'+(c*s)+'px -'+(r*s)+'px';
 }
 function desenharHeroi(){
@@ -3424,7 +3480,7 @@ function desenharHeroi(){
     const sp = ITENS[id][0], c = sp % 16, r = Math.floor(sp / 16);
     const left = cx - (bb[0] + bw / 2) * kx, t = top - bb[1] * ky;
     return '<div class="heroEq ' + cls + '" style="left:' + left.toFixed(1) + 'px;top:' + t.toFixed(1) + 'px;width:' + (32*kx).toFixed(1) + 'px;height:' + (32*ky).toFixed(1) + 'px">' +
-           '<div class="pxi" style="width:100%;height:100%;background-size:' + (16*32*kx).toFixed(1) + 'px ' + (27*32*ky).toFixed(1) + 'px;background-position:-' + (c*32*kx).toFixed(1) + 'px -' + (r*32*ky).toFixed(1) + 'px"></div></div>';
+           '<div class="pxi" style="width:100%;height:100%;background-size:' + (16*32*kx).toFixed(1) + 'px ' + (28*32*ky).toFixed(1) + 'px;background-position:-' + (c*32*kx).toFixed(1) + 'px -' + (r*32*ky).toFixed(1) + 'px"></div></div>';
   };
   // so escudo (e a arma, acima) aparecem no heroi; armadura/elmo ficaram de fora por decisao do usuario
   const eqHTML = camada('escudo', 'eqEscudo', 34, 34, 19, 47, 1.2);
@@ -3439,6 +3495,7 @@ function diasCorridos(){
 }
 
 function monstroDoDia(){
+  { const ni = natalMonstroIdx(isoAtual(), semente); if (ni !== null) return MONSTROS[ni]; }   // evento de Natal
   const pool = (typeof poolMonstrosFiltrado === 'function') ? poolMonstrosFiltrado() : MONSTROS.map((m, i) => i);
   const n = pool.length || MONSTROS.length;
   const i = pool.length ? pool[(diasCorridos() + semente) % n] : (diasCorridos() + semente) % MONSTROS.length;
@@ -3449,6 +3506,7 @@ function monstroDoDia(){
 // de "hoje" -- usado pro pop-up de tarefas perdidas mostrar o monstro do
 // DIA QUE VIROU (ultimoDia em verificarVirada()), nao o de hoje.
 function monstroDoDiaEm(iso){
+  { const ni = natalMonstroIdx(iso, semente); if (ni !== null) return MONSTROS[ni]; }   // evento de Natal
   const pool = (typeof poolMonstrosFiltrado === 'function') ? poolMonstrosFiltrado() : MONSTROS.map((m, i) => i);
   const n = pool.length || MONSTROS.length;
   const idx = ((diasCorridos() + diffDias(iso, isoAtual()) + semente) % n + n) % n;
@@ -3580,6 +3638,86 @@ window.atualizarDescansoUI = atualizarDescansoUI;
   });
 })();
 
+// AVISO DO EVENTO DE NATAL: uma vez por temporada. Mostra a capa, o titulo e a descricao curta do post do blog (buscados do site, mesma origem)
+// + botao pra abrir o post; se estiver offline, cai num resumo + botao. So aparece na aba Tarefas, depois do carregamento, do login/onboarding e do tutorial.
+(function(){
+  const CH = 'questlog.natalAviso.v1';
+  const ano = () => { const d = new Date(); return String(d.getMonth() + 1 === 12 ? d.getFullYear() : d.getFullYear() - 1); };
+  const visto = () => { try { return localStorage.getItem(CH) === ano(); } catch(e){ return false; } };
+  const marcar = () => { try { localStorage.setItem(CH, ano()); } catch(e){} };
+  const ov = () => document.getElementById('natalOverlay');
+  const fechar = () => { const o = ov(); if (o) o.classList.remove('on'); };
+  const ehEn = () => typeof idiomaApp === 'function' && idiomaApp() === 'en';
+  const caminho = () => ehEn() ? '/en/blog/christmas-in-dungeonlog/' : '/blog/natal-no-dungeonlog/';
+  async function artigo(){
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+    try {
+      const r = await fetch(location.origin + caminho(), { signal: ctl.signal });
+      if (!r.ok) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+      const h1 = doc.querySelector('main h1'), capa = doc.querySelector('img.capa'), md = doc.querySelector('meta[name="description"]');
+      if (!h1) return null;
+      const el = document.createElement('div');
+      if (capa){ const im = document.createElement('img'); im.className = 'capa'; im.src = location.origin + capa.getAttribute('src'); im.alt = ''; el.appendChild(im); }
+      const t1 = document.createElement('h1'); t1.textContent = h1.textContent; el.appendChild(t1);
+      const desc = md && md.getAttribute('content');
+      if (desc){ const p = document.createElement('p'); p.textContent = desc; el.appendChild(p); }
+      return el;
+    } catch(e){ return null; } finally { clearTimeout(t); }
+  }
+  async function mostrar(){
+    const en = ehEn();
+    const alvo = document.getElementById('natalArtigo');
+    const el = await artigo();
+    alvo.innerHTML = '';
+    if (el) alvo.appendChild(el);
+    else {
+      const sp = document.createElement('div'); sp.className = 'natalSprites';
+      sp.innerHTML = MONSTROS.filter(m => m.evento === 'natal').map(m => '<img src="' + m.img + '" alt="">').join('');
+      const h = document.createElement('h1'); h.textContent = en ? 'Christmas event' : 'Evento de Natal';
+      const p = document.createElement('p');
+      p.textContent = en ? 'Until Jan 6: free Christmas theme, 4 rare Christmas monsters and 6 festive items you keep forever.'
+                         : 'Até 6 de janeiro: tema de Natal grátis, 4 monstros natalinos raros e 6 itens festivos que ficam com você.';
+      alvo.appendChild(sp); alvo.appendChild(h); alvo.appendChild(p);
+    }
+    const lk = document.getElementById('natalBlog');
+    lk.textContent = en ? 'Open on the website' : 'Abrir no site';
+    lk.href = 'https://dungeonlog.weberlabs.com.br' + caminho();
+    document.getElementById('natalOk').textContent = en ? 'Close' : 'Fechar';
+    alvo.scrollTop = 0; document.getElementById('natalSheet').scrollTop = 0;
+    ov().classList.add('on');
+    marcar();
+  }
+  // o app esta "livre" quando: aba Tarefas, nada cobrindo (splash, carregando, login, intro), sem tutorial e sem folha aberta
+  function livre(){
+    const $ = id => document.getElementById(id);
+    const rb = $('restbtn');
+    if (!rb || rb.offsetParent === null) return false;
+    if (typeof abaAtual !== 'undefined' && abaAtual !== 'tarefas') return false;
+    if ($('bootSplash') || $('aguardandoSessaoOverlay') || document.querySelector('#loadingMasmorra.on') || document.querySelector('#intro:not(.off)')) return false;
+    if (document.body.classList.contains('tourAberto')) return false;
+    if (document.querySelector('.edov.on, [class*="overlay" i].on, [id*="paywall" i].on')) return false;
+    return true;
+  }
+  let ok = 0, rodando = false;
+  function vigia(){
+    if (rodando || !natalAtivo() || visto()) return;
+    rodando = true;
+    const t = setInterval(() => {
+      if (!natalAtivo() || visto()){ clearInterval(t); rodando = false; return; }
+      ok = livre() ? ok + 1 : 0;           // precisa estar livre por 2 checagens seguidas (~3s) pra nao pular o fim do tutorial
+      if (ok >= 2){ clearInterval(t); rodando = false; ok = 0; mostrar(); }
+    }, 1500);
+  }
+  document.addEventListener('click', function(e){
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest('#natalOk') || t.closest('#natalFechar') || t.id === 'natalOverlay') fechar();
+    else if (t.closest('#natalBlog')) setTimeout(fechar, 60);   // o link abre normalmente; a folha fecha logo atras pra nao ficar parada por cima enquanto o navegador abre
+  });
+  window.mostrarAvisoNatal = mostrar;
+  setTimeout(vigia, 2000);
+})();
+
 // 0 a 1 -- quanto falta pro PROXIMO estagio. No estagio 4 (ultimo, sem
 // proxima meta) retorna 1 (barra cheia) -- ver renderEstagioBar().
 function progressoEstagio(){
@@ -3634,8 +3772,8 @@ function poolMonstrosFiltrado(){
   const bioma = (typeof temaArenaAtual === 'function')
     ? temaArenaAtual().id
     : ((typeof biomaDoEstagio === 'function' && typeof estagioAtual === 'function') ? biomaDoEstagio(estagioAtual()) : null);
-  if (!bioma) return MONSTROS.map((m, i) => i);
-  return MONSTROS.reduce((acc, m, i) => { if (!m.bioma || m.bioma === bioma) acc.push(i); return acc; }, []);
+  if (!bioma) return MONSTROS.reduce((acc, m, i) => { if (!m.evento) acc.push(i); return acc; }, []);
+  return MONSTROS.reduce((acc, m, i) => { if (!m.evento && (!m.bioma || m.bioma === bioma)) acc.push(i); return acc; }, []);
 }
 window.poolMonstrosFiltrado = poolMonstrosFiltrado;
 
@@ -5456,6 +5594,7 @@ function salvar(){
       tarefas: tarefas,
       inventario: inventario,
       variantes: exportarVariantes(),
+      baseN: BASE_N,   // tamanho do catalogo base quando salvou: ids de variantes (>= BASE_N) sao deslocados na carga se o catalogo cresceu
       afixos: 2,
       equipado: equipado,
       xpTotal: xpTotal,
@@ -5515,11 +5654,19 @@ function _carregarBase(){
     restaurarVariantes(d.variantes);
     inventario = Array.isArray(d.inventario) ? d.inventario : [];
     if (d.equipado && typeof d.equipado === 'object') equipado = Object.assign(equipado, d.equipado);
+    // catalogo base cresceu (Natal: +6 itens, de 319 pra 325): ids de variantes (>= baseN antigo) andam junto. Save sem baseN = antes do Natal (319).
+    const _bn = Number.isInteger(d.baseN) ? d.baseN : 319;
+    if (_bn !== BASE_N && _bn < BASE_N){
+      const dl = BASE_N - _bn, mv = id => (typeof id === 'number' && id >= _bn) ? id + dl : id;
+      inventario.forEach(sl => { if (sl) sl.id = mv(sl.id); });
+      ['arma','armadura','elmo','escudo','acess'].forEach(k => { if (equipado[k] != null) equipado[k] = mv(equipado[k]); });
+      setTimeout(() => { try { salvar(); } catch(e){} }, 0);
+    }
     if (!d.afixos) migrarAfixos();   // contas antigas: cada equipamento ganha um afixo, uma unica vez
     if (d.afixos !== 2){ limparAfixosFabrica(); setTimeout(() => { try { salvar(); } catch(e){} }, 0); }   // uma vez: tira encantamento de fabrica; salvar grava afixos:2
     // LIMPEZA: itens removidos do catalogo (marcados morto em assets.js, ex.: Boné de Couro, Gorro, Cornuthaum)
     // saem do inventario e do equipamento de quem ja os tinha.
-    const morto = id => !ITENS[id] || !!ITENS[id][8];
+    const morto = id => !ITENS[id] || (!!ITENS[id][8] && NATAL_IDS_ITENS.indexOf(baseDe(id)) < 0);   // itens de Natal ficam com o jogador depois do evento
     inventario = inventario.filter(sl => sl && !morto(sl.id));
     ['arma','armadura','elmo','escudo','acess'].forEach(sl => { if (equipado[sl] != null && morto(equipado[sl])) equipado[sl] = null; });
     return true;
@@ -8256,7 +8403,7 @@ render();
    moedas, xpTotal, render(), aviso(), salvar(), jaComecou
    ======================================================================= */
 
-const SHEET_COLS = 16, SHEET_ROWS = 27;
+const SHEET_COLS = 16, SHEET_ROWS = 28;
 const RARIDADES = ['Comum','Incomum','Raro','Superior','Épico','Lendário','Ancestral','Único'];
 const RARIDADES_PT = RARIDADES.slice();
 const RARIDADES_EN = ['Common','Uncommon','Rare','Superior','Epic','Legendary','Ancestral','Unique'];
@@ -8481,6 +8628,7 @@ function sortearItem(sorte, permitirLendario){
   let pool = ITENS.map((_,i)=>i).filter(i => i < BASE_N && ITENS[i][3] === rar && !ITENS[i][8]);
   if (!pool.length) pool = ITENS.map((_,i)=>i).filter(i => i < BASE_N && !ITENS[i][8] && (permitirLendario || ITENS[i][3] < 5));
   let pick = pool[Math.floor(Math.random()*pool.length)];
+  if (natalAtivo() && Math.random() < 0.12) pick = NATAL_IDS_ITENS[Math.floor(Math.random()*NATAL_IDS_ITENS.length)];   // evento de Natal: ~12% dos drops viram item de Natal
   // Garimpeiro: chance de o item virar tesouro (mesma raridade, ou qualquer nao-lendario)
   if (ITENS[pick][2] !== 'tesouro' && Math.random() * 100 < afixoSoma('tes')){
     let tp = pool.length ? ITENS.map((_,i)=>i).filter(i => i < BASE_N && ITENS[i][2] === 'tesouro' && !ITENS[i][8] && ITENS[i][3] === rar) : [];
@@ -8618,6 +8766,10 @@ function renderInventario(){
   const total = totalItens();
   document.getElementById('invSub').textContent = total + (total === 1 ? ' item' : ' itens');
 
+  // filtro "Festivo": so aparece pra quem tem algum item de evento
+  const _temFest = inventario.some(s => ehFestivo(s.id));
+  const _fb = document.getElementById('invFiltroFestivo');
+  if (_fb){ _fb.style.display = _temFest ? '' : 'none'; if (!_temFest && filtroInv === 'festivo'){ filtroInv = 'tudo'; document.querySelectorAll('#invFiltros button').forEach(x => x.classList.toggle('on', x.dataset.f === 'tudo')); } }
   const semNada = inventario.length === 0;
   vazio.style.display = semNada ? 'flex' : 'none';
   box.style.display = semNada ? 'none' : 'block';
@@ -8691,6 +8843,7 @@ function renderInventario(){
         && !(it.afx && (semAcento(afxNome(it.afx, false)).indexOf(termoBusca) >= 0 || semAcento(afxNome(it.afx, true)).indexOf(termoBusca) >= 0))) return false;
     if (filtroInv === 'tudo') return true;
     if (filtroInv === 'equip') return SLOTS.includes(t) && (filtroSubEquip === 'todos' || subcatEquip(ITENS[s.id][1], t) === filtroSubEquip);
+    if (filtroInv === 'festivo') return ehFestivo(s.id);
     return t === filtroInv;
   }).sort((a,z) => item(z.id).rar - item(a.id).rar);
 
@@ -8704,6 +8857,7 @@ function renderInventario(){
     c.className = 'cel r' + it.rar;
     c.innerHTML = spriteHTML(it.sp, 32)
       + (s.q > 1 ? '<span class="qtd">'+s.q+'</span>' : '')
+      + (ehFestivo(s.id) ? '<span class="fest"></span>' : '')
       + (SLOTS.some(k => equipado[k] === s.id) ? '<span class="eq"></span>' : '');
     c.onclick = () => { fichaOrigemEl = c; abrirFicha(s.id); };
     frag.appendChild(c);
@@ -8776,7 +8930,7 @@ function abrirFicha(id){
     '<div class="ihead'+(ehEq ? ' eqh' : '')+'">'+
       '<div class="ibox">'+spriteHTML(it.sp, 44)+'</div>'+
       '<div><div class="iname"' + (ehEq ? ' style="color:'+COR_RAR[it.rar]+'"' : '') + '>'+nomeComAfixo(it, en)+'</div>'+
-      '<div class="imeta' + (ehEq ? ' tag' : '') + '" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+'</div></div>'+
+      '<div class="imeta' + (ehEq ? ' tag' : '') + '" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+(ehFestivo(it.id) ? ' · '+(en ? 'Festive' : 'Festivo') : '')+'</div></div>'+
     '</div>'+
     '<div class="ibonus' + (ehEq ? ' istats' : '') + '">'+bonus+'</div>'+
     '<div class="iacts">'+acoes+'</div>';
@@ -9025,7 +9179,7 @@ function abrirFichaGrimorio(id){
     '<div class="ihead">'+
       '<div class="ibox">'+spriteHTML(it.sp, 44)+'</div>'+
       '<div><div class="iname">'+it.nome+'</div>'+
-      '<div class="imeta" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+'</div></div>'+
+      '<div class="imeta" style="color:'+COR_RAR[it.rar]+'">'+RARIDADES[it.rar]+' · '+NOME_TIPO[it.tipo]+(ehFestivo(it.id) ? ' · '+(en ? 'Festive' : 'Festivo') : '')+'</div></div>'+
     '</div>'+
     '<div class="ibonus">'+bonus+'</div>'+
     '<div class="iacts"><button data-a="fechar">' + (en ? 'Close' : 'Fechar') + '</button></div>';
@@ -10531,6 +10685,15 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
      Nao altera nenhum handler: espelha a classe .on por MutationObserver.
      ===================================================================== -->
 
+<div class="edov" id="natalOverlay">
+  <div class="edsheet" id="natalSheet">
+    <button type="button" class="edfechar" id="natalFechar" aria-label="Fechar">&#215;</button>
+    <div class="edpuxador"></div>
+    <div class="natalArtigo" id="natalArtigo"></div>
+    <a class="restOk natalBlog" id="natalBlog" href="https://dungeonlog.weberlabs.com.br/blog/natal-no-dungeonlog/" target="_blank" rel="noopener">Abrir no site</a>
+    <button type="button" class="restNao" id="natalOk">Fechar</button>
+  </div>
+</div>
 <div class="edov" id="restOverlay">
   <div class="edsheet" id="restSheet">
     <button type="button" class="edfechar" id="restFechar" aria-label="Fechar">&#215;</button>
@@ -11820,6 +11983,8 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
     {id:'esmeralda',  nome:'Esmeralda',  nome_en:'Emerald',    cor:'#22C55E', bg:'#12161A', panel:'#1A2025', acc:'#22C55E', txt:'#EAF1EE', pro:true},
     {id:'terracota',  nome:'Terracota',  nome_en:'Terracotta', cor:'#C96A4A', bg:'#10161C', panel:'#18212A', acc:'#C96A4A', txt:'#EDEEEF', pro:true},
     // Escuro + efeito de TV de tubo (scanlines, vinheta, cintilar); paleta igual a do Escuro, efeito em style.css
+    // EVENTO DE NATAL (10/12-06/01): gratis, so aparece na lista durante a janela (ver natalAtivo() em assets.js)
+    {id:'natal',      nome:'Natal',      nome_en:'Christmas',  cor:'#E5473F', bg:'#0F1D17', panel:'#17291F', acc:'#E5473F', txt:'#F4F1E6', natal:true},
   ];
   const CHAVE_TEMA = 'questlog.tema.v1';
 
@@ -11829,7 +11994,7 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
     // decisao v4.124 registrada no comentario acima (que tinha trocado
     // de Grafite pra Laranja por outro pedido explicito, anterior).
     // Registrado no roadmap como reversao real, nao silenciosa.
-    try { return localStorage.getItem(CHAVE_TEMA) || 'grafite'; } catch(e){ return 'grafite'; }
+    try { const t = localStorage.getItem(CHAVE_TEMA) || 'grafite'; return (t === 'natal' && !natalAtivo()) ? 'grafite' : t; } catch(e){ return 'grafite'; }
   }
   // v4.156 (bug real, 4a rodada). Historico completo, porque cada
   // rodada anterior corrigiu uma causa real e revelou a proxima:
@@ -12048,6 +12213,7 @@ window.estoqueLoja = () => lojaEstoque.map((s, i) => ({slot: i, nome: item(s.id)
     // entende o que esta perdendo, igual o "+ Novo herói" bloqueado.
     const bloqueado = typeof assinaturaAtiva === 'function' && !assinaturaAtiva();
     TEMAS.forEach(t => {
+      if (t.natal && !natalAtivo()) return;
       const b = document.createElement('button');
       b.type = 'button';
       const travado = t.pro && bloqueado;
@@ -14782,6 +14948,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     if (typeof MONSTROS === 'undefined' || typeof semente === 'undefined') return null;
     const dias = diasCorridosDe(iso);
     if (dias === null) return null;
+    { const ni = natalMonstroIdx(iso, semente); if (ni !== null) return ni; }   // evento de Natal
 
     // Sistema de Estagios: reaproveita o MESMO helper que monstroDoDia()/
     // monstroDoDiaEm() usam (window.poolMonstrosFiltrado, definido perto
@@ -15279,8 +15446,8 @@ window.mostrarNivelUp = function(nivel, aoFechar){
       hist: hist,
       melhorSequencia: melhorSequenciaDeVitorias(histComHoje),
       totalMortos: vitorias.length,
-      distintosMortos: new Set(vitorias.map(h => h.monstroId)).size,
-      totalMonstrosCatalogo: (typeof MONSTROS !== 'undefined') ? MONSTROS.length : 0,
+      distintosMortos: new Set(vitorias.map(h => h.monstroId).filter(i => !(MONSTROS[i] && MONSTROS[i].evento))).size,   // monstros de evento nao contam pras conquistas
+      totalMonstrosCatalogo: (typeof MONSTROS !== 'undefined') ? MONSTROS.filter(m => !m.evento).length : 0,
       nivel: (typeof progresso === 'function') ? progresso().nivel : 1,
       tarefasConcluidas: (typeof window.totalTarefasConcluidas === 'function') ? window.totalTarefasConcluidas() : 0,
       itensVistos: vistos.size,
@@ -16590,7 +16757,8 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     }
 
     grid.innerHTML = '';
-    MONSTROS.forEach((m, i) => {
+    let _visiveis = 0;
+    const _celBest = (m, i) => {
       const ok = derrotados.has(i);
       const cel = document.createElement('div');
       cel.className = 'bestcel';
@@ -16601,14 +16769,25 @@ window.mostrarNivelUp = function(nivel, aoFechar){
         ? () => { if (typeof window.abrirFichaMonstro === 'function') window.abrirFichaMonstro(i); }
         : () => { if (typeof window.abrirFichaMonstroOculto === 'function') window.abrirFichaMonstroOculto(i); };
       grid.appendChild(cel);
-    });
+    };
+    MONSTROS.forEach((m, i) => { if (m.evento) return; _visiveis++; _celBest(m, i); });
+    // secao "Festivos": monstros de evento. Aparecem durante o evento e, depois, so os que o jogador derrotou (ficam pra sempre)
+    const _fest = MONSTROS.map((m, i) => i).filter(i => MONSTROS[i].evento && (derrotados.has(i) || natalAtivo()));
+    if (_fest.length){
+      const _en = typeof idiomaApp === 'function' && idiomaApp() === 'en';
+      const h = document.createElement('div');
+      h.className = 'bestsecao';
+      h.textContent = _en ? 'Festive' : 'Festivos';
+      grid.appendChild(h);
+      _fest.forEach(i => { _visiveis++; _celBest(MONSTROS[i], i); });
+    }
 
     const sub = document.getElementById('bestSub');
     if (sub){
       const en = typeof idiomaApp === 'function' && idiomaApp() === 'en';
       sub.textContent = en
-        ? (derrotados.size + ' of ' + MONSTROS.length + ' monsters defeated')
-        : (derrotados.size + ' de ' + MONSTROS.length + ' monstros derrotados');
+        ? (derrotados.size + ' of ' + _visiveis + ' monsters defeated')
+        : (derrotados.size + ' de ' + _visiveis + ' monstros derrotados');
     }
   }
   window.renderBestiario = renderBestiario;
@@ -20277,17 +20456,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     ov.querySelector('#crtAvisoOk').onclick = () => fim(true);
     ov.querySelector('#crtAvisoOff').onclick = () => fim(false);
   }
-  const t = setInterval(() => {
-    if (jaAvisou()){ clearInterval(t); return; }
-    const intro = document.getElementById('intro');
-    if (intro && !intro.classList.contains('off')) return;   // ainda no onboarding/login
-    // nao empilha em cima do tutorial de telas (dialogo do heroi) nem de outro popup aberto:
-    // espera o tutorial da aba Tarefas ter sido visto e nada estar aberto
-    try { if (!JSON.parse(localStorage.getItem('questlog.tutorialTelas.v2') || '{}').tarefas) return; } catch(e){}
-    if (document.querySelector('.dlgOverlay.on, .paywallOverlay.on, .cfgOverlay.on, .edov.on, .sheetbg.on, #resDiaTela.on, #lvlTela.on')) return;
-    clearInterval(t);
-    if (typeof window.enfileirarPopup === 'function') window.enfileirarPopup(mostrarAviso); else mostrarAviso();
-  }, 1500);
+  // o convite automatico do CRT foi removido (pedido do usuario): o efeito so liga/desliga em Preferencias.
 })();
 </script>
 
@@ -20623,17 +20792,16 @@ window.mostrarNivelUp = function(nivel, aoFechar){
       await X.wait(120); C.h.style.transform = ''; X.swing([80, 8], 10);
       X.an(C.h, [{ opacity: 0 }, { opacity: 1 }], 160, { easing: 'steps(4)' }); px(C.hx + 40, C.hy + 44, 12); await X.wait(200);
     } },
-    crit: { imp: 405, vit: 925, tot: 1300, async run(X){
+    crit: { imp: 345, vit: 680, tot: 950, async run(X){   // golpe final do dia: mais forte que um golpe normal, mas sem exagero (sem vinheta, flash e tremida menores)
       const C = X.C, dx = C.dx;
-      X.vig(260, 420);
-      X.swing([8, -118], 260); await X.an(C.h, [{ transform: 'translate(0,0)' }, { transform: 'translate(-12px,4px)' }], 260);
-      X.ghost(3, -12, dx - 10, 4); X.an(C.h, [{ transform: 'translate(-12px,4px)' }, { transform: 'translate(' + dx + 'px,-2px)' }], 150, { easing: 'cubic-bezier(.5,0,.9,.4)' });
-      await X.wait(135); X.trail(-118, 148, 5, 130); X.swing([-118, 148], 130, { easing: 'cubic-bezier(.2,.9,.4,1)' }); await X.wait(10);
-      X.flashMob(260); X.flashWhite(.9, 380); X.slash(C.c.x - 4, C.c.y, -18, 150); X.shake(12, 420); X.sparks(14, { dir: 3.14, spread: 1.6, v0: 40, v1: 130, t: 700, s: 5 });
-      await X.wait(160);
-      X.knock(30, 14, 300);
-      X.swing([148, 8], 620, { delay: 60 });
-      await X.an(C.h, [{ transform: 'translate(' + dx + 'px,-2px)' }, { transform: 'translate(0,0)' }], 620, { delay: 20, easing: 'cubic-bezier(.3,.8,.3,1)' });
+      X.swing([8, -118], 200); await X.an(C.h, [{ transform: 'translate(0,0)' }, { transform: 'translate(-10px,3px)' }], 200);
+      X.ghost(3, -10, dx - 10, 4); X.an(C.h, [{ transform: 'translate(-10px,3px)' }, { transform: 'translate(' + dx + 'px,-2px)' }], 140, { easing: 'cubic-bezier(.5,0,.9,.4)' });
+      await X.wait(135); X.trail(-118, 148, 5, 120); X.swing([-118, 148], 120, { easing: 'cubic-bezier(.2,.9,.4,1)' }); await X.wait(10);
+      X.flashMob(180); X.flashWhite(.4, 240); X.slash(C.c.x - 4, C.c.y, -18, 120); X.shake(7, 300); X.sparks(8, { dir: 3.14, spread: 1.6, v0: 30, v1: 90, t: 520, s: 4 });
+      await X.wait(120);
+      X.knock(16, 8, 240);
+      X.swing([148, 8], 420, { delay: 40 });
+      await X.an(C.h, [{ transform: 'translate(' + dx + 'px,-2px)' }, { transform: 'translate(0,0)' }], 420, { delay: 20, easing: 'cubic-bezier(.3,.8,.3,1)' });
     } }
   };
 
@@ -20897,6 +21065,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     'inv.filtroCons':    { pt:'Consumíveis', en:'Consumables' },
     'inv.filtroTesouro': { pt:'Tesouros', en:'Treasures' },
     'inv.filtroChave':   { pt:'Item-chave', en:'Key items' },
+    'inv.filtroFestivo': { pt:'Festivo', en:'Festive' },
     'inv.mochilaVazia':  { pt:'Mochila vazia', en:'Empty bag' },
     'inv.mochilaVaziaDesc': { pt:'Derrote o monstro do dia para receber espólio. Quanto mais tarefas no dia, melhor o saque.', en:'Defeat today\'s monster to get loot. The more tasks in the day, the better the loot.' },
 

@@ -585,21 +585,21 @@
   .tasks{padding:20px}
 
   /* tipografia: serifa para o mundo do jogo, sans para a interface */
-  .lvl{font-family:'Outfit',sans-serif;font-size:17px;font-weight:600;letter-spacing:.1em;
+  .lvl{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;letter-spacing:.1em;
        text-transform:uppercase;color:var(--accent);background:none;padding:0;border-radius:0}
-  .coins{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em}
-  .mobname{font-family:'Outfit',sans-serif;font-size:19px;font-weight:500;
+  .coins{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;letter-spacing:.04em}
+  .mobname{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;font-weight:500;
            color:#C4787A;letter-spacing:.02em}
-  #nomeTopo{font-family:'Outfit',sans-serif;font-size:18px;font-weight:500;letter-spacing:.02em;color:var(--text)}
-  .vs{font-family:'Outfit',sans-serif;font-size:13px;color:var(--dim);letter-spacing:.06em}
-  .ttitle{font-family:'Outfit',sans-serif;font-size:22px;font-weight:600;letter-spacing:.01em}
+  #nomeTopo{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;letter-spacing:.02em;color:var(--text)}
+  .vs{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--dim);letter-spacing:.06em}
+  .ttitle{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.01em}
   .tcount{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .xplabel{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .xpnum{font-family:'Outfit',sans-serif;font-size:18px;font-weight:500;color:var(--text)}
+  .xpnum{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--text)}
   /* cor fixa (pedido do usuario, mesmo motivo da regra .vitoria .faixa
      acima): var(--accent) mudava de tema pra tema e ficava ilegivel em
      alguns fundos. */
-  .faixa{font-family:'Outfit',sans-serif !important;font-size:20px !important;font-weight:600;
+  .faixa{font-family:'Cormorant Garamond',serif !important;font-size:20px !important;font-weight:600;
          letter-spacing:.18em;text-transform:uppercase;color:#FFD65A !important;text-shadow:0 1px 3px rgba(0,0,0,.65)}
 
   /* barras finas, sem moldura */
@@ -621,7 +621,7 @@
        letter-spacing:.06em;text-transform:uppercase;box-shadow:none !important}
   .add:hover{background:var(--accent-dim) !important;filter:none}
 
-  .empty{font-family:'Outfit',sans-serif;font-size:18px;color:var(--muted);
+  .empty{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--muted);
          border:none;background:none}
 
   /* menu inferior: discreto */
@@ -629,14 +629,14 @@
   .nav button{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
   /* onboarding */
-  .titulo{font-family:'Outfit',sans-serif !important;font-size:34px !important;font-weight:600;
+  .titulo{font-family:'Cormorant Garamond',serif !important;font-size:34px !important;font-weight:600;
           letter-spacing:.22em;color:var(--accent) !important}
-  .lema{font-family:'Outfit',sans-serif;font-size:17px;line-height:1.5}
+  .lema{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.5}
   .primario{background:transparent !important;color:var(--accent) !important;border:1px solid var(--accent) !important;
             border-radius:2px !important;letter-spacing:.1em;text-transform:uppercase;font-size:13px !important}
   .primario:hover{background:var(--accent-dim) !important}
   .regra .ic{background:none;border:1px solid var(--accent-dim);color:var(--accent);border-radius:50%;
-             font-family:'Outfit',sans-serif;font-size:13px}
+             font-family:'Cormorant Garamond',serif;font-size:13px}
   .card{background:transparent;border:none}
 
   .toast{border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
@@ -830,7 +830,7 @@
   .vs{font-family:'Outfit',sans-serif !important;font-style:normal !important;font-size:12px !important;
       color:var(--dim) !important;letter-spacing:.1em !important;text-transform:uppercase}
   #nomeTopo{font-size:15px !important;color:var(--muted) !important}
-  .mobname{font-family:'Outfit',sans-serif !important;
+  .mobname{font-family:'Cormorant Garamond',serif !important;font-style:italic !important;
            font-size:21px !important;font-weight:600 !important;color:#FFB4A8 !important}
 
   /* --- experiencia: barra dentro de um bloco proprio --- */
@@ -957,7 +957,7 @@
     background:radial-gradient(ellipse at center, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 45%, transparent 74%);
   }
   .palco-nome{
-    margin-top:10px; font-family:'Outfit',sans-serif;
+    margin-top:10px; font-family:'Cormorant Garamond',serif; font-style:italic;
     font-size:19px; color:var(--text); letter-spacing:.4px;
   }
 
@@ -1067,7 +1067,7 @@
 
 /* ===== Bloco style #17 ===== */
 /* ============ INVENTARIO ============ */
-  .pxi{background-image:url("sheet.png?v=2");background-repeat:no-repeat;image-rendering:pixelated;flex:none}
+  .pxi{background-image:url("sheet.png?v=1");background-repeat:no-repeat;image-rendering:pixelated;flex:none}
 
   #viewInventario{padding:14px 14px 8px}
 
@@ -1120,7 +1120,7 @@
   .ihead{display:flex;gap:13px;align-items:center}
   .ihead .ibox{width:60px;height:60px;border-radius:12px;background:var(--poco);border:1px solid var(--line);
                display:flex;align-items:center;justify-content:center;flex:none}
-  .iname{font-family:'Outfit',sans-serif;font-size:22px;color:var(--text);line-height:1.15}
+  .iname{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:var(--text);line-height:1.15}
   .imeta{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
   .ibonus{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
   .ibonus span{font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;color:var(--muted);
@@ -1503,13 +1503,6 @@
     --gold:#E8E8E8; --blood:#B8B8B8; --mobname:#E0E0E0; --sel-bg:#4A4A4A; --poco:#1C1C1C;
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
   }
-  :root[data-tema="natal"]{
-    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
-    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
-    --accent:#B8262C; --accent-dim:#6F0F11;
-    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
-    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
-  }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
      de quem ja tinha esse tema salvo, label no seletor virou so
@@ -1610,7 +1603,7 @@
   .lvlpop.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
   .lvllabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--muted);
             letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
-  .lvlnum{font-family:'Outfit',sans-serif;font-size:40px;font-weight:700;
+  .lvlnum{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;
           color:var(--gold);line-height:1;margin-bottom:4px}
   .lvlnum.pulou{animation:lvlPulo .45s ease}
   @keyframes lvlPulo{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -1700,7 +1693,7 @@
                    filter:grayscale(1) brightness(.8)}
   .quedalabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--perigo);
               letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-  .quedatitulo{font-family:'Outfit',sans-serif;font-size:23px;
+  .quedatitulo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;
                font-weight:600;color:var(--text);line-height:1.2;margin-bottom:10px}
   .quedaperda{font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--muted);
               margin-bottom:16px}
@@ -1776,7 +1769,7 @@
   .grimOverlay.on{display:flex}
   .grimHead{display:flex;align-items:center;justify-content:space-between;
     padding:16px 16px 10px;border-bottom:1px solid #332A4D;flex:none}
-  .grimHead h2{font-family:'Outfit',sans-serif;font-weight:600;
+  .grimHead h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
     font-size:22px;color:#EFEAFB;margin:0}
   .grimFechar{width:40px;height:40px;border-radius:10px;background:#201A32;border:1px solid #332A4D;
     color:#EFEAFB;font-size:20px;line-height:1;cursor:pointer;flex:none}
@@ -1840,7 +1833,7 @@
   }
 
   .conqcorpo{padding-top:1px}
-  .conqmnome{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:.01em}
+  .conqmnome{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:.01em}
   .conqmarco.bloq .conqmnome{color:var(--muted)}
   .conqreq{font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
   .conqmarco.bloq .conqreq{color:var(--dim)}
@@ -2685,7 +2678,7 @@
      classe/estado só pra isso. */
   .carrosselTransicao{display:flex;align-items:center;justify-content:center;min-height:120px}
   .carrosselTransicaoTexto{
-    font-family:'Outfit',sans-serif;font-size:25px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;
     color:var(--text);line-height:1.6;text-align:center;max-width:300px;margin:0 auto
   }
   .carrosselTransicaoTexto::after{
@@ -3559,13 +3552,6 @@
     --gold:#E8E8E8; --blood:#B8B8B8; --mobname:#E0E0E0; --sel-bg:#4A4A4A; --poco:#1C1C1C;
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
   }
-  :root[data-tema="natal"]{
-    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
-    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
-    --accent:#B8262C; --accent-dim:#6F0F11;
-    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
-    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
-  }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
      de quem ja tinha esse tema salvo, label no seletor virou so
@@ -3653,7 +3639,7 @@
   .lvlpop.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
   .lvllabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--muted);
             letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
-  .lvlnum{font-family:'Outfit',sans-serif;font-size:40px;font-weight:700;
+  .lvlnum{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;
           color:var(--gold);line-height:1;margin-bottom:4px}
   .lvlnum.pulou{animation:lvlPulo .45s ease}
   @keyframes lvlPulo{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -3743,7 +3729,7 @@
                    filter:grayscale(1) brightness(.8)}
   .quedalabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--perigo);
               letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-  .quedatitulo{font-family:'Outfit',sans-serif;font-size:23px;
+  .quedatitulo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:23px;
                font-weight:600;color:var(--text);line-height:1.2;margin-bottom:10px}
   .quedaperda{font-family:'Outfit',sans-serif;font-size:12.5px;color:var(--muted);
               margin-bottom:16px}
@@ -3797,7 +3783,7 @@
   .grimOverlay.on{display:flex}
   .grimHead{display:flex;align-items:center;justify-content:space-between;
     padding:16px 16px 10px;border-bottom:1px solid #332A4D;flex:none}
-  .grimHead h2{font-family:'Outfit',sans-serif;font-weight:600;
+  .grimHead h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
     font-size:22px;color:#EFEAFB;margin:0}
   .grimFechar{width:40px;height:40px;border-radius:10px;background:#201A32;border:1px solid #332A4D;
     color:#EFEAFB;font-size:20px;line-height:1;cursor:pointer;flex:none}
@@ -3861,7 +3847,7 @@
   }
 
   .conqcorpo{padding-top:1px}
-  .conqmnome{font-family:'Outfit',sans-serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:.01em}
+  .conqmnome{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);letter-spacing:.01em}
   .conqmarco.bloq .conqmnome{color:var(--muted)}
   .conqreq{font-family:'Outfit',sans-serif;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
   .conqmarco.bloq .conqreq{color:var(--dim)}
@@ -4403,7 +4389,7 @@
      classe/estado só pra isso. */
   .carrosselTransicao{display:flex;align-items:center;justify-content:center;min-height:120px}
   .carrosselTransicaoTexto{
-    font-family:'Outfit',sans-serif;font-size:25px;
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;
     color:var(--text);line-height:1.6;text-align:center;max-width:300px;margin:0 auto
   }
   .carrosselTransicaoTexto::after{
@@ -5061,7 +5047,7 @@
 
   .larglabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--perigo);
              letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-  .largtitulo{font-family:'Outfit',sans-serif;font-size:20px;
+  .largtitulo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;
               font-weight:600;color:var(--text);line-height:1.2;margin-bottom:14px}
 
   .largitens{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;
@@ -5547,7 +5533,7 @@
 }
 .heroiNomeGrande{
   display:block; text-align:center; margin:2px 0 22px;
-  font-family:'Outfit',sans-serif;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
   font-size:21px; color:var(--text); letter-spacing:.3px;
   min-height:26px; /* evita a tela "pular" de layout enquanto o texto troca */
 }
@@ -5572,7 +5558,7 @@
 .nomeAvatarBadge img{width:52px;height:52px;image-rendering:pixelated;display:block}
 .nomeCampo{align-items:center}
 .nomeInputElegante{
-  width:100%; text-align:center; font-family:'Outfit',sans-serif;
+  width:100%; text-align:center; font-family:'Cormorant Garamond',serif; font-style:italic;
   font-size:24px; color:var(--text); background:transparent; border:none;
   border-bottom:1.5px solid var(--line); border-radius:0; padding:8px 4px 10px; outline:none;
   transition:border-color .2s;
@@ -6310,7 +6296,7 @@ animation:tdEntra .45s cubic-bezier(.2,1.3,.4,1) both}
 .md-hero{position:absolute;left:50%;bottom:14px;width:83px;height:83px;margin-left:-41px;object-fit:contain;image-rendering:pixelated;z-index:2;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));opacity:0;transform:translateY(28px) scale(.85);animation:mdHero .8s var(--spr2) .55s forwards}
 @keyframes mdHero{to{opacity:1;transform:none}}
 .md-name{position:absolute;left:14px;bottom:10px;z-index:3;overflow:hidden;height:34px}
-.md-name b{display:block;font-family:'Outfit',sans-serif;font-weight:600;font-size:28px;line-height:34px;color:#fff;transform:translateY(110%);animation:mdName .6s cubic-bezier(.2,.9,.2,1) 1.2s forwards}
+.md-name b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:28px;line-height:34px;color:#fff;transform:translateY(110%);animation:mdName .6s cubic-bezier(.2,.9,.2,1) 1.2s forwards}
 @keyframes mdName{to{transform:none}}
 .md-seg{display:flex;gap:6px;width:100%}.md-seg i{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .md-seg i.ok{background:var(--gold)}.md-seg i b{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:mdFill .8s cubic-bezier(.3,.7,.2,1) .5s forwards}
@@ -6557,7 +6543,7 @@ animation:tdEntra .45s cubic-bezier(.2,1.3,.4,1) both}
 .cena .martelo{margin-left:30px;bottom:80px;transform:rotate(30deg)}
 @keyframes marteloBate{0%,35%{transform:rotate(30deg)}55%,70%{transform:rotate(-72deg)}100%{transform:rotate(30deg)}}
 .fg{top:96px}
-.fSlots i.pxi.on{background-image:url("sheet.png?v=2");background-repeat:no-repeat}
+.fSlots i.pxi.on{background-image:url("sheet.png?v=1");background-repeat:no-repeat}
 .cena[data-calor] .ibox{box-shadow:none;border-color:transparent}
 .cena .forjaPeca{bottom:72px}
 /* escala inteira (2x dos sprites 32px) em tudo da cena: sem pixel esticado */
@@ -6679,7 +6665,7 @@ animation:tdEntra .45s cubic-bezier(.2,1.3,.4,1) both}
 
 /* ===== folhas de confirmacao/dialogo no mesmo padrao da ficha do item (fundo roxo escuro, linha roxa, titulo serifado) ===== */
 #confirmSheet,#excluirContaOverlay .edsheet,#nomeOverlay .edsheet,#estPeriodoOverlay .edsheet,#estMontanhaOverlay .edsheet{background:#251E38;border-top:1px solid #3B3257}
-#confirmSheet .edtitulo,#excluirContaOverlay .edtitulo,#nomeOverlay .edtitulo{font-family:'Outfit',sans-serif;font-weight:600;font-size:22px;letter-spacing:0;text-transform:none;color:var(--text);line-height:1.15}
+#confirmSheet .edtitulo,#excluirContaOverlay .edtitulo,#nomeOverlay .edtitulo{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:22px;letter-spacing:0;text-transform:none;color:var(--text);line-height:1.15}
 #confirmSheet .edpuxador,#excluirContaOverlay .edpuxador,#nomeOverlay .edpuxador{background:#3B3257}
 #confirmCancelar{background:var(--poco) !important;border:1px solid #3B3257 !important;color:var(--text) !important;font-size:14px}
 #confirmOk{background:var(--accent);border:1px solid var(--accent);color:var(--bg);font-size:14px}
@@ -6700,7 +6686,7 @@ animation:tdEntra .45s cubic-bezier(.2,1.3,.4,1) both}
 .tourCard.noTopo{box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .tourFace{width:64px;height:64px;border-radius:14px;background:#1B1629;border:1px solid #3B3257;display:grid;place-items:center;overflow:hidden}
 .tourFace img{width:60px;height:60px;image-rendering:pixelated;object-fit:contain}
-.tourNome{display:flex;align-items:center;gap:8px;font:600 19px 'Outfit',sans-serif}
+.tourNome{display:flex;align-items:center;gap:8px;font:italic 600 19px 'Cormorant Garamond',serif}
 .tourNum{margin-left:auto;font:700 11px 'Outfit',sans-serif;letter-spacing:.12em;color:#8C84A6;font-style:normal}
 .tourSub{font:400 15px/1.35 'Outfit',sans-serif;color:#EDE9F7;margin-top:3px;min-height:40px}
 .tourRod{grid-column:1/3;display:flex;align-items:center;gap:10px}
@@ -6956,7 +6942,7 @@ body.tourAberto .edov.on .edsheet{opacity:1}
   .resdialabel{font-family:'Silkscreen',monospace;font-size:11px;color:var(--verde,#A6E08B);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px}
   .resdiaicone{width:64px;height:64px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
   .resdiaicone img{width:64px;height:64px;image-rendering:pixelated}
-  .resdiatitulo{font-family:'Outfit',sans-serif;font-size:21px;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:16px;display:flex;flex-direction:column;gap:2px}
+  .resdiatitulo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;font-weight:600;color:var(--text);line-height:1.2;margin-bottom:16px;display:flex;flex-direction:column;gap:2px}
   .resdiatitulo span{font-family:'Outfit',sans-serif;font-style:normal;font-size:12px;font-weight:500;color:var(--dim)}
   .resdiagrade{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
   .resdiacel{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px;opacity:0;transform:translateY(6px);animation:largitemIn .32s ease forwards}
@@ -7303,47 +7289,3 @@ body.diaDescanso .list{opacity:.45}
 
 /* tocha azul no dia de descanso (mesmo sprite da tocha acesa, matiz girado pro azul) */
 .est-tocha-descanso{filter:hue-rotate(190deg) saturate(1.15) brightness(1.05)}
-
-/* EVENTO DE NATAL: neve na arena (so no tema Natal). Duas camadas compostas (transform). O deslocamento de cada ciclo e
-   EXATAMENTE a altura do tile, entao o fim do loop encaixa com o comeco sem salto. */
-:root[data-tema="natal"] .arena::after{
-  content:"";position:absolute;left:0;right:0;pointer-events:none;will-change:transform}
-:root[data-tema="natal"] .arena::after{
-  top:-200px;height:calc(100% + 200px);z-index:2;opacity:.55;
-  background-image:
-    radial-gradient(circle,#fff 0 1.2px,transparent 2px),
-    radial-gradient(circle,#fff 0 1px,transparent 1.8px),
-    radial-gradient(circle,#fff 0 1.2px,transparent 2px);
-  background-size:200px 200px;
-  background-position:24px 30px,118px 96px,170px 160px;
-  animation:natalNeveA 14s linear infinite}
-@keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,200px,0)}}
-@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::after{animation:none}}
-
-/* etiqueta "Festivo" (itens e monstros de evento) */
-.cel .fest{position:absolute;left:3px;top:2px;font-size:11px;line-height:1;color:var(--gold);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.6)}
-.cel .fest::before{content:"\2726"}
-.bestsecao{grid-column:1/-1;margin-top:6px;font-family:Silkscreen,ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-
-/* aviso do evento de Natal (mostra o artigo do blog) */
-#natalSheet{max-height:88vh;display:flex;flex-direction:column}
-.natalArtigo{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--text);font:400 14px/1.55 'Outfit',sans-serif}
-#natalSheet .restOk,#natalSheet .restNao{flex:0 0 auto}
-.natalArtigo img.capa{display:block;width:100%;height:auto;border-radius:10px;margin:2px 0 10px}
-.natalArtigo h1{font:600 19px/1.25 'Outfit',sans-serif;margin:0 0 8px}
-.natalArtigo h2{font:600 15px/1.3 'Outfit',sans-serif;margin:14px 0 4px;color:var(--gold)}
-.natalArtigo p,.natalArtigo ul{margin:0 0 8px;color:var(--muted)}
-.natalArtigo a{color:var(--gold)}
-.natalSprites{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
-.natalSprites img{width:56px;height:56px;image-rendering:pixelated}
-.natalBlog{text-align:center;text-decoration:none;box-sizing:border-box;background:var(--accent);margin-top:12px}
-/* desktop: o .edsheet usa zoom:1.3, entao o limite de altura do aviso de Natal precisa dividir por 1.3 pra caber na janela */
-@media (min-width:900px) and (pointer:fine), (min-width:1100px){
-  #natalSheet{max-height:calc(88vh / 1.3)}
-}
-#natalBlog{-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .08s ease}
-#natalBlog:active{transform:scale(.97);filter:brightness(1.12)}
-
-/* morte do monstro: blocos do proprio sprite (ver mostrarShatterMonstro) */
-.shatter-box{position:absolute;pointer-events:none;z-index:3}
-.shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}

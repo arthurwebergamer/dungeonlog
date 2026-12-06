@@ -7289,3 +7289,7 @@ body.diaDescanso .list{opacity:.45}
 
 /* tocha azul no dia de descanso (mesmo sprite da tocha acesa, matiz girado pro azul) */
 .est-tocha-descanso{filter:hue-rotate(190deg) saturate(1.15) brightness(1.05)}
+
+/* morte do monstro: blocos do proprio sprite (ver mostrarShatterMonstro) */
+.shatter-box{position:absolute;pointer-events:none;z-index:3}
+.shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}

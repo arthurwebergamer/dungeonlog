@@ -2904,7 +2904,9 @@ function dispararVitoriaDoDia(doDia, nivelAntes, xpGanho, moedasGanhas){
   // captura a posicao do monstro ANTES de render() (mais abaixo) trocar
   // a visual pro estado "derrotado" e escondê-lo -- se pedir isso DEPOIS
   // do render(), o sprite ja nao esta mais visivel/no lugar certo.
-  if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro();
+  // morte do monstro: ele se despedaca em pixels (mostrarShatterMonstro). ?explosao=antiga volta a nuvem de fumaca (pra comparar).
+  if (/[?&]explosao=antiga/.test(location.search)){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); }
+  else if (typeof mostrarShatterMonstro === 'function') mostrarShatterMonstro();
 
   // resto da funcao (render() -- troca a visual pro estado "derrotado",
   // mostrando o bau, atualiza os contadores) empacotado numa funcao a
@@ -3140,6 +3142,55 @@ function mostrarPoofMonstro(){
   setTimeout(removerUmaVez, 700);
 }
 window.mostrarPoofMonstro = mostrarPoofMonstro;
+
+// MORTE DO MONSTRO: o proprio sprite pisca branco (classe .shake que ja existia), depois se quebra em blocos de 4x4 px do sprite
+// que saem do centro, sobem, caem e somem, em passos (pixel art, mesmo ritmo dos cortes do ataque). Os blocos de dentro saem
+// primeiro. Sem asset novo: usa a imagem do monstro do dia. Quem restaura mob.style.opacity continua sendo mostrarBauEContadores().
+function mostrarShatterMonstro(){
+  const arena = document.querySelector('.arena');
+  const mob = document.getElementById('mobSprite');
+  const img = mob && mob.querySelector('.mobimg');
+  if (!arena || !mob || !img || !img.naturalWidth){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); return; }
+  const ar = arena.getBoundingClientRect(), r = img.getBoundingClientRect();
+  const W = r.width, S = W / 32, B = 4, src = img.src;
+  let dados;
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0, 32, 32); dados = x.getImageData(0, 0, 32, 32).data;
+  } catch(e){ if (typeof mostrarPoofMonstro === 'function') mostrarPoofMonstro(); return; }
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  mob.classList.add('shake');                       // flash branco
+  const reduzido = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    mob.classList.remove('shake');
+    mob.style.opacity = '0';
+    const box = document.createElement('div');
+    box.className = 'shatter-box';
+    box.style.cssText = 'left:' + (r.left - ar.left) + 'px;top:' + (r.top - ar.top) + 'px;width:' + W + 'px;height:' + r.height + 'px';
+    arena.appendChild(box);
+    for (let by = 0; by < 32; by += B) for (let bx = 0; bx < 32; bx += B){
+      let on = 0;
+      for (let y = by; y < by + B; y++) for (let x = bx; x < bx + B; x++) if (dados[(y * 32 + x) * 4 + 3] > 40) on++;
+      if (!on) continue;
+      const d = document.createElement('div');
+      d.className = 'shatter-blk';
+      d.style.cssText = 'left:' + bx * S + 'px;top:' + by * S + 'px;width:' + B * S + 'px;height:' + B * S + 'px;background-image:url(' + src + ');background-size:' + W + 'px ' + W + 'px;background-position:' + (-bx * S) + 'px ' + (-by * S) + 'px';
+      box.appendChild(d);
+      if (reduzido){ d.animate([{opacity:1},{opacity:0}], {duration:300, fill:'forwards'}); continue; }
+      const cx = bx + B / 2 - 16, cy = by + B / 2 - 16, len = Math.hypot(cx, cy) || 1, ang = Math.atan2(cy, cx) + rnd(-.45, .45);
+      const dist = (7 + len * .5 + rnd(0, 9)) * S, dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * .8;
+      const lift = rnd(5, 11) * S, fall = rnd(8, 18) * S, rot = (Math.random() < .5 ? -1 : 1) * 90 * (1 + Math.floor(Math.random() * 2));
+      d.animate([
+        {transform:'translate(0,0) rotate(0deg) scale(1)', opacity:1, easing:'steps(5,end)'},
+        {transform:'translate(' + dx * .7 + 'px,' + (dy * .7 - lift) + 'px) rotate(' + rot * .6 + 'deg) scale(1)', opacity:1, offset:.42, easing:'steps(5,end)'},
+        {transform:'translate(' + dx * .92 + 'px,' + (dy * .92 + fall * .5) + 'px) rotate(' + rot * .9 + 'deg) scale(.8)', opacity:1, offset:.75, easing:'steps(3,end)'},
+        {transform:'translate(' + dx + 'px,' + (dy + fall) + 'px) rotate(' + rot + 'deg) scale(.35)', opacity:0}
+      ], {duration: 800 + rnd(0, 200), delay: len * 14, fill:'forwards'});
+    }
+    setTimeout(() => box.remove(), 1700);
+  }, reduzido ? 0 : 90);
+}
+window.mostrarShatterMonstro = mostrarShatterMonstro;
 let nomeHeroi = nomePadraoHeroi();
 let ultimoGanho = 0;
 let _vitoriaCelebrada = false; // pedido do usuario (27/08): tela de vitoria "muito simples" -- controla o disparo unico do efeito de celebracao, ver celebrarVitoria()

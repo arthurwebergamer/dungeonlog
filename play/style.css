@@ -7343,3 +7343,7 @@ body.diaDescanso .list{opacity:.45}
 }
 #natalBlog{-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .08s ease}
 #natalBlog:active{transform:scale(.97);filter:brightness(1.12)}
+
+/* morte do monstro: blocos do proprio sprite (ver mostrarShatterMonstro) */
+.shatter-box{position:absolute;pointer-events:none;z-index:3}
+.shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}

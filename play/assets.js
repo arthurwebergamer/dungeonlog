@@ -439,6 +439,7 @@ const TEMAS_ARENA = [
 // Teste: ?natal=1 forca ligado, ?natal=0 forca desligado.
 const NATAL_IDS_ITENS = [319, 320, 321, 322, 323, 324];
 function natalAtivoEm(d){
+  if (!window.NATAL_OK) return false;   // trava de lancamento (ver o script do <head> em index.html)
   try { const q = (location.search || '').match(/[?&]natal=([01])/); if (q) return q[1] === '1'; } catch(e){}
   const m = d.getMonth() + 1, dia = d.getDate();
   return (m === 12 && dia >= 10) || (m === 1 && dia <= 6);

@@ -1408,10 +1408,10 @@
      morno em vez de branco/preto puros -- mais parecido com o "light
      mode" nativo de iOS/Android (nunca usam #FFF/#000 puros tambem). */
   :root[data-tema="branco"]{
-    --bg:#D2D0CB; --panel:#DBD9D4; --panel-2:#CECCC7; --line:#B6B3AC;
-    --text:#2E2C29; --muted:#5A564F; --dim:#7F7B73;
+    --bg:#D2D0CB; --panel:#E6E4DF; --panel-2:#DAD8D3; --line:#9C988F;
+    --text:#23211E; --muted:#47433D; --dim:#5F5B54;
     --accent:#2E2C29; --accent-dim:#C4C1BA; --gold:#5C5650; --blood:#78716A;
-    --panel-3:#C2BFB8; --poco:#E9E7E3; --sel-bg:#C2BFB8; --mobname:#4A453F;
+    --panel-3:#C4C1BA; --poco:#EFEDE9; --sel-bg:#C4C1BA; --mobname:#4A453F;
     --arena-1:#C2BFB8; --arena-2:#CAC7C1; --arena-3:#D4D2CC;
     --xp2:#5C5650;
   }
@@ -3457,10 +3457,10 @@
      morno em vez de branco/preto puros -- mais parecido com o "light
      mode" nativo de iOS/Android (nunca usam #FFF/#000 puros tambem). */
   :root[data-tema="branco"]{
-    --bg:#D2D0CB; --panel:#DBD9D4; --panel-2:#CECCC7; --line:#B6B3AC;
-    --text:#2E2C29; --muted:#5A564F; --dim:#7F7B73;
+    --bg:#D2D0CB; --panel:#E6E4DF; --panel-2:#DAD8D3; --line:#9C988F;
+    --text:#23211E; --muted:#47433D; --dim:#5F5B54;
     --accent:#2E2C29; --accent-dim:#C4C1BA; --gold:#5C5650; --blood:#78716A;
-    --panel-3:#C2BFB8; --poco:#E9E7E3; --sel-bg:#C2BFB8; --mobname:#4A453F;
+    --panel-3:#C4C1BA; --poco:#EFEDE9; --sel-bg:#C4C1BA; --mobname:#4A453F;
     --arena-1:#C2BFB8; --arena-2:#CAC7C1; --arena-3:#D4D2CC;
     --xp2:#5C5650;
   }
@@ -7293,3 +7293,19 @@ body.diaDescanso .list{opacity:.45}
 /* morte do monstro: blocos do proprio sprite (ver mostrarShatterMonstro) */
 .shatter-box{position:absolute;pointer-events:none;z-index:3}
 .shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}
+
+
+/* ===== Anual (legivel em todos os temas): 12 colunas (meses) x 31 linhas (dias), cor forte por resultado ===== */
+.est-anograde{display:grid;grid-template-columns:20px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.est-anomeslbl{width:auto;text-align:center;font-size:10px;font-weight:600;color:var(--muted);text-transform:lowercase}
+.est-anodialbl{font-size:9.5px;color:var(--muted);text-align:right;padding-right:3px;line-height:1}
+.est-anodia{width:auto;height:14px;border-radius:3px;background:var(--panel-3);box-shadow:inset 0 0 0 1px var(--line)}
+.est-anodia.est-anodia-nao{background:transparent;box-shadow:none}
+.est-anodia.est-anodia-futuro{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 55%,transparent);opacity:.7}
+.est-anodia.est-anodia-vitoria{background:#E3A51B;box-shadow:none}
+.est-anodia.est-anodia-fuga{background:#C93F5A;box-shadow:none}
+.est-anodia.est-anodia-descanso{background:#5B73D6;box-shadow:none}
+.est-anodia.est-anodia-hoje{outline:2px solid var(--text);outline-offset:1px}
+.est-leg-ano .est-tile-vitoria{background:#E3A51B;border-color:#E3A51B}
+.est-leg-ano .est-tile-fuga{background:#C93F5A;border-color:#C93F5A}
+.est-leg-ano .est-tile-descanso{background:#5B73D6;border-color:#5B73D6}

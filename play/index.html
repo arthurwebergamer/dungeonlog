@@ -61,7 +61,7 @@ catch(e){ document.documentElement.setAttribute('data-tema', 'grafite'); }
 <style>
 html{background:var(--bsBg,#282828)}
 #bootSplash{position:fixed;inset:0;z-index:2147483000;background:var(--bsBg,#282828);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:32px;box-sizing:border-box}
-#bootSplash{transition:opacity .28s ease}
+#bootSplash{transition:opacity .18s ease}
 #bootSplash.bsSai{opacity:0;pointer-events:none}
 #bootSplash .bsPalco{position:relative;width:96px;height:84px}
 #bootSplash img{position:absolute;left:20px;bottom:10px;width:56px;height:56px;image-rendering:pixelated;animation:bsCorrer .5s ease-in-out infinite}
@@ -143,7 +143,7 @@ html{background:var(--bsBg,#282828)}
 // Teto de seguranca: 10s.
 (function(){
   var quadro=false;
-  function tirar(){ var e=document.getElementById('bootSplash'); if(!e||!e.parentNode||e.__saindo) return; e.__saindo=1; e.classList.add('bsSai'); setTimeout(function(){ if(e.parentNode) e.parentNode.removeChild(e); },300); }
+  function tirar(){ var e=document.getElementById('bootSplash'); if(!e||!e.parentNode||e.__saindo) return; e.__saindo=1; e.classList.add('bsSai'); setTimeout(function(){ if(e.parentNode) e.parentNode.removeChild(e); },200); }
   function tentar(){ if(quadro && !window.__aguardandoAbertura) tirar(); }
   window.__tirarAbertura = tirar;
   window.liberarAbertura = function(){ window.__aguardandoAbertura=false; tentar(); };
@@ -3762,6 +3762,17 @@ function assinaturaAtiva(){
   // linhas abaixo, onde trialAtivo() e' definida (function declaration,
   // hoisted no mesmo <script>, entao a ordem aqui nao importa).
   if (trialAtivo()) return true;
+  // Enquanto o servidor ainda nao respondeu (internet lenta / modulo do Firebase ainda baixando), vale o ULTIMO plano confirmado
+  // neste aparelho (cache gravado por puxarEntitlement). Quando a resposta de verdade chega (__entitlementLido), ela manda.
+  if (!window.__entitlementLido){
+    try {
+      const u = localStorage.getItem('questlog.uidAtivo.v1');
+      if (u){
+        const c = JSON.parse(localStorage.getItem('questlog.entitlement.v1.' + u) || 'null');
+        if (c && (c.v === true || Number(c.a) > Date.now())) return true;
+      }
+    } catch(e){}
+  }
   return false;
 }
 window.assinaturaAtiva = assinaturaAtiva;
@@ -8223,7 +8234,9 @@ if (carregar()){
   const uidConhecido = (function(){ try { return localStorage.getItem('questlog.uidAtivo.v1'); } catch(e){ return null; } })();
   if (!uidConhecido) return; // nunca logou neste aparelho -- guest de verdade, sem corrida nenhuma pra evitar
   window.__aguardandoAbertura = true; // segura a abertura (bootSplash) ate login+plano resolverem -- ver window.liberarAbertura()
-  setTimeout(function(){ if (window.liberarAbertura) window.liberarAbertura(); }, 6000);
+  // plano ja conhecido neste aparelho (cache do entitlement): nao precisa esperar a rede pra pintar certo -> abre bem mais cedo
+  const _planoEmCache = (function(){ try { return !!localStorage.getItem('questlog.entitlement.v1.' + uidConhecido); } catch(e){ return false; } })();
+  setTimeout(function(){ if (window.liberarAbertura) window.liberarAbertura(); }, _planoEmCache ? 1500 : 6000);
 
   // v4.127 (item 81 do roadmap): trava de clique nasce JUNTO e sincrona,
   // igual sempre foi -- zero mudanca na corrida que isso resolve. O
@@ -18776,6 +18789,13 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     let _assinaturaProduto = '';
     window.assinaturaProdutoServidor = () => (_assinaturaServidorAte > Date.now() ? _assinaturaProduto : '');
     window.assinaturaServidorAtiva = () => _assinaturaServidorAte > Date.now();
+    // CACHE LOCAL do plano (por conta): com internet lenta o getDoc() abaixo demora e o app abria como GRATIS ate a resposta chegar.
+    // Le o ultimo plano confirmado pelo servidor; a resposta de verdade (puxarEntitlement) sempre sobrescreve, e assinaturaAte vence sozinha.
+    try {
+      const _u0 = localStorage.getItem('questlog.uidAtivo.v1');
+      const _c0 = _u0 ? JSON.parse(localStorage.getItem('questlog.entitlement.v1.' + _u0) || 'null') : null;
+      if (_c0){ _proVitalicioServidor = _c0.v === true; _assinaturaServidorAte = Number(_c0.a) || 0; _assinaturaProduto = String(_c0.p || ''); if (typeof window.atualizarTelasPorPlano === 'function') window.atualizarTelasPorPlano(); }
+    } catch(e){}
     window.assinaturaJaTeveServidor = () => !!_assinaturaProduto; // doc entitlements tem assinaturaProduto mesmo vencida
     window.assinaturaServidorExpiraEm = () => _assinaturaServidorAte;
     async function puxarEntitlement(uid){
@@ -18784,6 +18804,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
         _proVitalicioServidor = snap.exists() && snap.data().proVitalicio === true;
         _assinaturaServidorAte = snap.exists() ? (Number(snap.data().assinaturaAte) || 0) : 0;
         _assinaturaProduto = snap.exists() ? String(snap.data().assinaturaProduto || '') : '';
+        try { localStorage.setItem('questlog.entitlement.v1.' + uid, JSON.stringify({v: _proVitalicioServidor, a: _assinaturaServidorAte, p: _assinaturaProduto})); } catch(e){}
         window.__entitlementLido = true;   // so corrige heroi Pro depois de ler o plano de verdade (offline nao rebaixa)
       } catch(e){
         // se falhar (offline, doc nao existe, regra etc.) mantem false --

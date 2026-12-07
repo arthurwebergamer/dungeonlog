@@ -7301,12 +7301,10 @@ body.diaDescanso .list{opacity:.45}
 .est-anomeslbl{width:26px;font-size:10.5px;color:var(--muted)}
 .est-anodias{flex-wrap:nowrap;gap:2px}
 .est-anodia{flex:1 1 0;min-width:0;width:auto;height:13px;border-radius:3px;background:var(--panel-3)}
-.est-anodia.est-anodia-vitoria{background:var(--anoV)}
-.est-anodia.est-anodia-fuga{background:var(--anoF)}
-.est-anodia.est-anodia-descanso{background:#5A70C8}
+.est-anodia.est-anodia-vitoria{background:var(--accent)}
+.est-anodia.est-anodia-fuga{background:color-mix(in srgb,var(--accent) 40%,transparent)}
+.est-anodia.est-anodia-descanso{background:#6f86e0}
 .est-anodia.est-anodia-hoje{outline:1.5px solid var(--text);outline-offset:1px}
-:root{--anoV:#E0A33A;--anoF:#D1556F}
-:root[data-tema="branco"]{--anoV:#B9762B;--anoF:#B8445B}
-.est-leg-ano .est-tile-vitoria{background:var(--anoV);border-color:var(--anoV)}
-.est-leg-ano .est-tile-fuga{background:var(--anoF);border-color:var(--anoF)}
-.est-leg-ano .est-tile-descanso{background:#5A70C8;border-color:#5A70C8}
+.est-leg-ano .est-tile-vitoria{background:var(--accent);border-color:var(--accent)}
+.est-leg-ano .est-tile-fuga{background:color-mix(in srgb,var(--accent) 40%,transparent);border-color:transparent}
+.est-leg-ano .est-tile-descanso{background:#6f86e0;border-color:#6f86e0}

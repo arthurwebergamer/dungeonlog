@@ -7295,12 +7295,12 @@ body.diaDescanso .list{opacity:.45}
 .shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}
 
 
-/* ===== Anual: mesmo desenho de antes (uma linha por mes), cores do proprio tema pra ler em qualquer um ===== */
-.est-anograde{gap:7px}
-.est-anolinha{gap:8px}
-.est-anomeslbl{width:26px;font-size:10.5px;color:var(--muted)}
-.est-anodias{flex-wrap:nowrap;gap:2px}
-.est-anodia{flex:1 1 0;min-width:0;width:auto;height:13px;border-radius:3px;background:var(--panel-3)}
+/* ===== Anual: 12 mini-calendarios (3 colunas x 4 linhas), cada um com 7 colunas como o Mensal ===== */
+.est-anograde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px}
+.est-anomes{min-width:0}
+.est-anomeslbl{display:block;width:auto;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.est-anodias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.est-anodia{width:auto;height:auto;aspect-ratio:1;border-radius:3px;background:var(--panel-3)}
 .est-anodia.est-anodia-vitoria{background:var(--accent)}
 .est-anodia.est-anodia-fuga{background:color-mix(in srgb,var(--accent) 40%,transparent)}
 .est-anodia.est-anodia-descanso{background:#6f86e0}
@@ -7308,3 +7308,17 @@ body.diaDescanso .list{opacity:.45}
 .est-leg-ano .est-tile-vitoria{background:var(--accent);border-color:var(--accent)}
 .est-leg-ano .est-tile-fuga{background:color-mix(in srgb,var(--accent) 40%,transparent);border-color:transparent}
 .est-leg-ano .est-tile-descanso{background:#6f86e0;border-color:#6f86e0}
+
+/* tema branco: folhas (ficha do item, confirmacoes) tinham fundo roxo fixo com texto do tema (escuro) = ilegivel; seguem o painel do tema */
+:root[data-tema="branco"] .isheet,
+:root[data-tema="branco"] #confirmSheet,
+:root[data-tema="branco"] #excluirContaOverlay .edsheet,
+:root[data-tema="branco"] #nomeOverlay .edsheet,
+:root[data-tema="branco"] #estPeriodoOverlay .edsheet,
+:root[data-tema="branco"] #estMontanhaOverlay .edsheet{background:var(--panel);border-top:1px solid var(--line)}
+:root[data-tema="branco"] #confirmSheet .edpuxador,
+:root[data-tema="branco"] #excluirContaOverlay .edpuxador,
+:root[data-tema="branco"] #nomeOverlay .edpuxador{background:var(--line)}
+:root[data-tema="branco"] #confirmCancelar{border-color:var(--line) !important}
+
+:root[data-tema="branco"] #ficha .iname,:root[data-tema="branco"] #ficha .imeta{filter:brightness(.7) saturate(1.15)}

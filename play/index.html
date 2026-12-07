@@ -7905,33 +7905,35 @@ function renderHistoricoAno(hist, ano){
   // Anual = grade de 12 colunas (meses) x ate 31 linhas (dias): celulas largas e legiveis; cor forte por resultado
   const grade = document.createElement('div');
   grade.className = 'est-anograde';
-  const vazio = document.createElement('span'); grade.appendChild(vazio);
+
   for (let m = 1; m <= 12; m++){
-    const h = document.createElement('span');
-    h.className = 'est-anomeslbl';
-    h.textContent = nomes[m - 1];
-    grade.appendChild(h);
-  }
-  for (let d = 1; d <= 31; d++){
-    const n = document.createElement('span');
-    n.className = 'est-anodialbl';
-    n.textContent = (d === 1 || d % 5 === 0) ? d : '';
-    grade.appendChild(n);
-    for (let m = 1; m <= 12; m++){
+    const linha = document.createElement('div');
+    linha.className = 'est-anolinha';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'est-anomeslbl';
+    lbl.textContent = nomes[m - 1];
+    linha.appendChild(lbl);
+
+    const dias = document.createElement('div');
+    dias.className = 'est-anodias';
+    const diasNoMes = new Date(ano, m, 0).getDate();
+    for (let d = 1; d <= diasNoMes; d++){
+      const iso = ano + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
       const dia = document.createElement('span');
       dia.className = 'est-anodia';
-      if (d > new Date(ano, m, 0).getDate()){ dia.className += ' est-anodia-nao'; grade.appendChild(dia); continue; }
-      const iso = ano + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-      if (iso > hoje) dia.classList.add('est-anodia-futuro');
-      else {
+      if (iso === hoje) dia.classList.add('est-anodia-hoje');
+      if (iso <= hoje){
         const resultado = porData.get(iso);
+        // mesmas cores do Mes/Semana (.est-tile-vitoria marrom / .est-tile-fuga escuro) e da legenda
         if (resultado === 'vitoria') dia.classList.add('est-anodia-vitoria');
         else if (resultado === 'fuga') dia.classList.add('est-anodia-fuga');
         else if (resultado === 'descanso') dia.classList.add('est-anodia-descanso');
       }
-      if (iso === hoje) dia.classList.add('est-anodia-hoje');
-      grade.appendChild(dia);
+      dias.appendChild(dia);
     }
+    linha.appendChild(dias);
+    grade.appendChild(linha);
   }
   el.appendChild(grade);
 }

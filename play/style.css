@@ -1408,11 +1408,11 @@
      morno em vez de branco/preto puros -- mais parecido com o "light
      mode" nativo de iOS/Android (nunca usam #FFF/#000 puros tambem). */
   :root[data-tema="branco"]{
-    --bg:#D2D0CB; --panel:#E6E4DF; --panel-2:#DAD8D3; --line:#9C988F;
-    --text:#23211E; --muted:#47433D; --dim:#5F5B54;
-    --accent:#2E2C29; --accent-dim:#C4C1BA; --gold:#5C5650; --blood:#78716A;
-    --panel-3:#C4C1BA; --poco:#EFEDE9; --sel-bg:#C4C1BA; --mobname:#4A453F;
-    --arena-1:#C2BFB8; --arena-2:#CAC7C1; --arena-3:#D4D2CC;
+    --bg:#F2F2EF; --panel:#FFFFFF; --panel-2:#F7F7F4; --line:#D8D8D3;
+    --text:#1C1C1A; --muted:#55554F; --dim:#74746C;
+    --accent:#1C1C1A; --accent-dim:#E1E1DC; --gold:#5C5650; --blood:#78716A;
+    --panel-3:#E7E7E2; --poco:#FFFFFF; --sel-bg:#E7E7E2; --mobname:#4A453F;
+    --arena-1:#E3E3DE; --arena-2:#EAEAE5; --arena-3:#F0F0EC;
     --xp2:#5C5650;
   }
   :root[data-tema="pergaminho"]{
@@ -3457,11 +3457,11 @@
      morno em vez de branco/preto puros -- mais parecido com o "light
      mode" nativo de iOS/Android (nunca usam #FFF/#000 puros tambem). */
   :root[data-tema="branco"]{
-    --bg:#D2D0CB; --panel:#E6E4DF; --panel-2:#DAD8D3; --line:#9C988F;
-    --text:#23211E; --muted:#47433D; --dim:#5F5B54;
-    --accent:#2E2C29; --accent-dim:#C4C1BA; --gold:#5C5650; --blood:#78716A;
-    --panel-3:#C4C1BA; --poco:#EFEDE9; --sel-bg:#C4C1BA; --mobname:#4A453F;
-    --arena-1:#C2BFB8; --arena-2:#CAC7C1; --arena-3:#D4D2CC;
+    --bg:#F2F2EF; --panel:#FFFFFF; --panel-2:#F7F7F4; --line:#D8D8D3;
+    --text:#1C1C1A; --muted:#55554F; --dim:#74746C;
+    --accent:#1C1C1A; --accent-dim:#E1E1DC; --gold:#5C5650; --blood:#78716A;
+    --panel-3:#E7E7E2; --poco:#FFFFFF; --sel-bg:#E7E7E2; --mobname:#4A453F;
+    --arena-1:#E3E3DE; --arena-2:#EAEAE5; --arena-3:#F0F0EC;
     --xp2:#5C5650;
   }
   :root[data-tema="pergaminho"]{
@@ -7295,17 +7295,18 @@ body.diaDescanso .list{opacity:.45}
 .shatter-blk{position:absolute;image-rendering:pixelated;background-repeat:no-repeat;will-change:transform,opacity}
 
 
-/* ===== Anual (legivel em todos os temas): 12 colunas (meses) x 31 linhas (dias), cor forte por resultado ===== */
-.est-anograde{display:grid;grid-template-columns:20px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
-.est-anomeslbl{width:auto;text-align:center;font-size:10px;font-weight:600;color:var(--muted);text-transform:lowercase}
-.est-anodialbl{font-size:9.5px;color:var(--muted);text-align:right;padding-right:3px;line-height:1}
-.est-anodia{width:auto;height:14px;border-radius:3px;background:var(--panel-3);box-shadow:inset 0 0 0 1px var(--line)}
-.est-anodia.est-anodia-nao{background:transparent;box-shadow:none}
-.est-anodia.est-anodia-futuro{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 55%,transparent);opacity:.7}
-.est-anodia.est-anodia-vitoria{background:#E3A51B;box-shadow:none}
-.est-anodia.est-anodia-fuga{background:#C93F5A;box-shadow:none}
-.est-anodia.est-anodia-descanso{background:#5B73D6;box-shadow:none}
-.est-anodia.est-anodia-hoje{outline:2px solid var(--text);outline-offset:1px}
-.est-leg-ano .est-tile-vitoria{background:#E3A51B;border-color:#E3A51B}
-.est-leg-ano .est-tile-fuga{background:#C93F5A;border-color:#C93F5A}
-.est-leg-ano .est-tile-descanso{background:#5B73D6;border-color:#5B73D6}
+/* ===== Anual: mesmo desenho de antes (uma linha por mes), cores do proprio tema pra ler em qualquer um ===== */
+.est-anograde{gap:7px}
+.est-anolinha{gap:8px}
+.est-anomeslbl{width:26px;font-size:10.5px;color:var(--muted)}
+.est-anodias{flex-wrap:nowrap;gap:2px}
+.est-anodia{flex:1 1 0;min-width:0;width:auto;height:13px;border-radius:3px;background:var(--panel-3)}
+.est-anodia.est-anodia-vitoria{background:var(--anoV)}
+.est-anodia.est-anodia-fuga{background:var(--anoF)}
+.est-anodia.est-anodia-descanso{background:#5A70C8}
+.est-anodia.est-anodia-hoje{outline:1.5px solid var(--text);outline-offset:1px}
+:root{--anoV:#E0A33A;--anoF:#D1556F}
+:root[data-tema="branco"]{--anoV:#B9762B;--anoF:#B8445B}
+.est-leg-ano .est-tile-vitoria{background:var(--anoV);border-color:var(--anoV)}
+.est-leg-ano .est-tile-fuga{background:var(--anoF);border-color:var(--anoF)}
+.est-leg-ano .est-tile-descanso{background:#5A70C8;border-color:#5A70C8}

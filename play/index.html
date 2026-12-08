@@ -1931,20 +1931,41 @@ html{background:var(--bsBg,#282828)}
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // marca -- so texto, fonte pixel, sem logo (pedido do usuario)
-    ctx.fillStyle = corDim;
-    ctx.font = '28px Silkscreen, monospace';
-    ctx.textAlign = 'center';
-    try { ctx.letterSpacing = '10px'; } catch(e){} // no-op silencioso em navegadores sem suporte
-    ctx.fillText('DUNGEONLOG', W / 2, 90);
-    try { ctx.letterSpacing = '0px'; } catch(e){}
+    // marca -- logo nova (icone creme + dungeonlog creme), desenhada no canvas
+    {
+      const T = 68, GAP = 16, CREME = '#EBD7AA', MARROM = '#2B1E16';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.font = '300 56px Outfit, sans-serif';
+      const w1 = ctx.measureText('dungeon').width;
+      ctx.font = '700 56px Outfit, sans-serif';
+      const w2 = ctx.measureText('log').width;
+      const total = T + GAP + w1 + w2;
+      const x0 = Math.round(W / 2 - total / 2), y0 = 56; // topo do icone
+      // icone: placa creme arredondada + D deitado marrom
+      ctx.fillStyle = CREME;
+      ctx.beginPath(); ctx.roundRect(x0, y0, T, T, 17); ctx.fill();
+      const gs = (T * 0.68) / 504; // glifo ocupa 68% da placa (viewBox 504x500)
+      ctx.save();
+      ctx.translate(x0 + (T - 504 * gs) / 2, y0 + (T - 500 * gs) / 2);
+      ctx.scale(gs, gs); ctx.translate(-285, -288);
+      ctx.fillStyle = MARROM;
+      ctx.fill(new Path2D('M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z'));
+      [285, 414, 543, 672].forEach(function(x){ ctx.beginPath(); ctx.roundRect(x, 698, 117, 90, 14); ctx.fill(); });
+      ctx.restore();
+      // texto
+      const yb = y0 + T / 2 + 20;
+      ctx.fillStyle = CREME;
+      ctx.font = '300 56px Outfit, sans-serif'; ctx.fillText('dungeon', x0 + T + GAP, yb);
+      ctx.font = '700 56px Outfit, sans-serif'; ctx.fillText('log', x0 + T + GAP + w1, yb);
+      ctx.textAlign = 'center';
+    }
 
     // nome do jogador -- grande, centralizado
     const emIngles = (typeof idiomaApp === 'function') && idiomaApp() === 'en';
     const nome = nomeHeroiNorm(typeof nomeHeroi !== 'undefined' ? nomeHeroi : '');
     ctx.fillStyle = corTexto;
     ctx.font = '600 48px Outfit, sans-serif';
-    ctx.fillText(nome, W / 2, 175);
+    ctx.fillText(nome, W / 2, 195);
 
     // tocha -- extraida do CSS (.est-tocha), so o frame estatico (2o
     // frame da spritesheet, mesmo recorte que .est-tocha-estatica usa)

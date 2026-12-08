@@ -7342,12 +7342,15 @@ body.diaDescanso .list{opacity:.45}
   --text:#F6EFE2; --muted:#C9BBA4; --dim:#948670; --accent:#EBD7AA; --accent-dim:#3A2F22;
   --sel-bg:#372B22; --poco:#140F0C;
 }
-.arena{margin:6px 14px 0 !important;
-  border-radius:150px 150px 22px 22px !important;border:3px solid var(--accent);border-bottom:3px solid var(--accent) !important;
-  box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden;box-sizing:border-box}
-/* NAO mexer na altura/largura/padding da arena: a arte dos cenarios usa background-size:cover e o "chao" da
-   arte so bate com os pes do heroi/monstro na geometria original (min-height 188px). */
-.tocha-arena{display:none !important}
+.arena{width:84% !important;margin:6px auto 0 !important;box-sizing:border-box !important;
+  height:194px !important; /* 188 de area interna + 3px de borda em cima/baixo: a arte (320x180, cover) fica na MESMA escala de antes e o chao continua nos pes dos personagens */
+  border-radius:160px 160px 22px 22px !important;border:3px solid var(--accent);
+  box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+/* NAO usar altura em vh/clamp aqui: muda a escala do cover e o chao da arte sobe/desce em relacao aos pes. */
+/* tochas: descem e entram pra dentro da curva do arco (no canto de cima o arco cortava) */
+.arena .tocha-arena{top:84px !important;transform:scale(1.3) !important}
+.arena .tocha-arena.tocha-esq{left:10px !important}
+.arena .tocha-arena.tocha-dir{right:10px !important}
 :root[data-tema="grafite"] .arena-bg-layer{filter:sepia(.75) saturate(1.5) hue-rotate(-12deg) brightness(.85)}
 #statsBarra.xpwrap{background:transparent !important;border:none !important;border-radius:0 !important;
   margin:8px 22px 0 !important;padding:0 !important;box-shadow:none !important}
@@ -7370,6 +7373,6 @@ html body .task{background:transparent !important;box-shadow:none !important;bor
 .nav button.on svg{stroke:var(--bg) !important}
 
 /* selo de estagio: desce um pouco pra nao ser cortado pela curva do arco */
-.arena .estagioSelo{top:30px}
+.arena .estagioSelo{top:22px}
 /* tarefa com cor propria: continua um chip arredondado (nao vira retangulo cortado como as linhas) */
 html body .task.comcor{border-radius:16px !important;border-bottom:none !important;margin:6px 14px !important;padding:9px 12px !important}

@@ -7335,3 +7335,34 @@ body.diaDescanso .list{opacity:.45}
 /* login/onboarding tem cenario escuro fixo: no tema claro (branco) os tokens claros deixavam o texto
    escuro sobre o fundo escuro. Aqui volta aos tokens escuros so dentro do #intro. */
 :root[data-tema="branco"] #intro{--bg:#282828;--panel:#323232;--panel-2:#3D3D3D;--panel-3:#494949;--line:#5C5C5C;--text:#FAFAFA;--muted:#C2C2C2;--dim:#909090;--accent:#FFFFFF;--accent-dim:#4A4A4A;--sel-bg:#4A4A4A;--poco:#1C1C1C}
+
+/* ====== UI "porta" (logo nova): arena em arco, XP em 4 tijolos, tarefas em linhas ====== */
+:root[data-tema="grafite"]{
+  --bg:#1C1612; --panel:#1C1612; --panel-2:#2B211A; --panel-3:#372B22; --line:#44362B;
+  --text:#F6EFE2; --muted:#C9BBA4; --dim:#948670; --accent:#EBD7AA; --accent-dim:#3A2F22;
+  --sel-bg:#372B22; --poco:#140F0C;
+}
+.arena{width:84% !important;margin:6px auto 0 !important;height:clamp(175px,27vh,230px) !important;
+  border-radius:160px 160px 22px 22px !important;border:3px solid var(--accent);
+  box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.tocha-arena{display:none !important}
+:root[data-tema="grafite"] .arena-bg-layer{filter:sepia(.75) saturate(1.5) hue-rotate(-12deg) brightness(.85)}
+#statsBarra.xpwrap{background:transparent !important;border:none !important;border-radius:0 !important;
+  margin:8px 22px 0 !important;padding:0 !important;box-shadow:none !important}
+#statsBarra .xprow{margin-bottom:4px !important}
+#statsBarra .hpbar{height:8px !important;padding:0 !important;border:none !important;border-radius:4px !important;
+  background:var(--panel-2) !important;margin-bottom:8px !important}
+/* XP: o #fill continua sendo a fonte da verdade (escondido); os tijolos espelham a largura dele */
+#statsBarra .bar:not(.hpbar){height:auto !important;padding:0 !important;border:none !important;background:transparent !important;border-radius:0 !important}
+#statsBarra .bar:not(.hpbar) > #fill{display:none !important}
+.tijolos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:16px}
+.tijolos i{display:block;border-radius:6px;background:var(--panel-3);overflow:hidden;position:relative}
+.tijolos i b{position:absolute;inset:0;width:0;background:var(--accent);border-radius:6px;transition:width .5s ease}
+/* tarefas em linhas (sem cartoes) + check em tijolo */
+html body .task{background:transparent !important;box-shadow:none !important;border:none !important;
+  border-bottom:1px solid var(--line) !important;border-radius:0 !important;margin:0 22px !important;padding:9px 0 !important}
+.task .box{border-radius:10px !important}
+/* menu de baixo: aba ativa = placa (como o icone do app) */
+#navPill{background:var(--accent) !important;border:none !important;border-radius:22px !important;box-shadow:0 4px 14px rgba(0,0,0,.35) !important}
+.nav button.on{color:var(--bg) !important}
+.nav button.on svg{stroke:var(--bg) !important}

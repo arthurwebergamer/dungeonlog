@@ -7331,3 +7331,7 @@ body.diaDescanso .list{opacity:.45}
   font-size:clamp(28px,10vw,36px) !important;color:#EBD7AA !important;white-space:nowrap}
 :is(#passoLogin,#loginFormWrap,#passoVerificarEmail,#passoSplash,#bloqueioVerificacaoEmail,body) .logoLock .titulo.logoDL b{color:#EBD7AA !important}
 .logoLock.placa{padding:12px 18px;border-radius:18px;background:rgba(12,10,24,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+/* login/onboarding tem cenario escuro fixo: no tema claro (branco) os tokens claros deixavam o texto
+   escuro sobre o fundo escuro. Aqui volta aos tokens escuros so dentro do #intro. */
+:root[data-tema="branco"] #intro{--bg:#282828;--panel:#323232;--panel-2:#3D3D3D;--panel-3:#494949;--line:#5C5C5C;--text:#FAFAFA;--muted:#C2C2C2;--dim:#909090;--accent:#FFFFFF;--accent-dim:#4A4A4A;--sel-bg:#4A4A4A;--poco:#1C1C1C}

@@ -7322,3 +7322,12 @@ body.diaDescanso .list{opacity:.45}
 :root[data-tema="branco"] #confirmCancelar{border-color:var(--line) !important}
 
 :root[data-tema="branco"] #ficha .iname,:root[data-tema="branco"] #ficha .imeta{filter:brightness(.7) saturate(1.15)}
+
+/* logo nova (ícone + texto) -- usada nas telas de login/verificacao */
+.logoLock{display:inline-flex;align-items:center;gap:12px;vertical-align:middle}
+.logoLock .logoTile{width:54px;height:54px;flex:none;border-radius:14px;background:#EBD7AA;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logoLock .logoTile svg{width:32px;height:32px;fill:#2B1E16;image-rendering:auto}
+:is(#passoLogin,#loginFormWrap,#passoVerificarEmail,#passoSplash,#bloqueioVerificacaoEmail,body) .logoLock .titulo.logoDL{
+  font-size:clamp(28px,10vw,36px) !important;color:#EBD7AA !important;white-space:nowrap}
+:is(#passoLogin,#loginFormWrap,#passoVerificarEmail,#passoSplash,#bloqueioVerificacaoEmail,body) .logoLock .titulo.logoDL b{color:#EBD7AA !important}
+.logoLock.placa{padding:12px 18px;border-radius:18px;background:rgba(12,10,24,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}

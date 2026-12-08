@@ -134,7 +134,7 @@ html{background:var(--bsBg,#282828)}
 <body>
 <div id="bootSplash"><div class="bsPalco"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAEj0lEQVR42s2YX0hbZxjGf4lBaGv8F42mGDJHZqI4sWqFVrwYzuKEteLY6KAUXL0pFNYWBqXQsu1idAwyh0Jv5kXHmIowulrE4TYoo1okSyUVTVxIK5GlxhoTyCCtbdyF/Q7n5H/Ui30g5nvyvud7zvM+75fzHfifDNVektWa/G3xOfbyxd6ulcui8X8Al08bUn4vJ7pviqg1+dtiUTFso36JiG3Uj5yYHMtGrbxcSjC7EOFYvZaWJj2tHU2UxIIAtDTpMenUHKvX0nOmnQJNlMOGQ5h0amYXImzHXn2xJ0Xk0sar0dKkp6rOwuqiO+G/3RFQKJKNj1SZSAgCLU16AKrqLACUGI6z6Z9J+VlOKJsyqTJ5Ip5A/MJiDiQltrroBsDuCKQlk9IjKnXe57MLEUw6Nf/4/6VAE6WwvExaNBrxSbHRiE8xP6A1ckBrJBrxUVheRmF5GQWaaFrPaLIxq/CDuGtBJt2QK5LKM1nvI6I08rIkI1NiOC7N48tWVWeRyivfc7JSRB4oSIhay5VZXXTzdkefYi4fopPkN3L5tTJqTf623Ct56bql50x7UhJyyd94U0004pPmwksAheVlrC66+ePXJQ4bDgGk3F80qUoCcPvHPxU+iScRP796fYivvryQQLqlSZ+0lTN6xDbqVwTLfSJfNNn86vUh7I5AgoriRlK1cIIiIkCUKJkSzoCF0xcGAQs43Hw99BMA730klN7BBRG7I6C4TrJ9JKv2FbKKO1/frqG7u5vJyUnMFc+kuMHBQQkvVy1LZdqXxwC7I8D5vms4lws533cNAINhx0MTExOKWDEX38vz5B7ZFRHbqJ/h8REFptVqOWh8zq27Awr81t0BDhqfo9VqFfjw+EjazSwjEZF84/ud7tlYWdqpcXiGsqNblB3dUsQLLBaeUcSL/HRksnowEsa90t/OuQ8/psRYQZG+NGV8OBBk07fG8PiIRCLTw1HWRBobGgDoai2ip7URnamWEmNF4m+Mb42NlSVuz80zNRcGYN7pzEhEk60anR3v8NfDh8x5AOZhbj5t3pxHRWlpMc1HjjDvdCZs6TkRESQ+u/Qp/ec+4YbFSmdnJ8vPdACEQsGEnOJiUbIg09PTeNwuAL759ru0ZDIqcqW/nZ7aGGaLFY/bhWrrIqHQAMXFpdTW1iXE+/1PCYWCqLYu4nG7MFusfFAbI6+/XfLLro8Tzb29xMIzeL1eQut2tNYxadF4EgBa6xihdTter5dYeIbm3t79O9eEA0Hu3bEBEHk0y6vKm1SfHMPlPMGD30txOU9QfXKMV5U3iTyaBeDeHRvhQHDv5xrRLV2tRQBMzYWJVJt5t6Wav6faAGg765Hi7/9gBuCtrvv8Zn9MwWOPIjdd92T1WyPaUD7ev7RJcGODQGBNwtrOQqlOh2spfe6uicSPlSderK+NuvLEK+F6fYUMy+0onNUBq7GhgXmnU8LNp3qprC8G4OlCSMLlmOeXnyVcnp+qNGnNKpKSXURvqkFvqgGQFpVjmfL3/FpCqGQ+1asgkQzL5VXFrt5pxB8HYi9fqJJhuVzzP8I/dIxkYyj2AAAAAElFTkSuQmCC" alt=""><div class="bsSombra"></div></div><span id="bootSplashTxt">Carregando a masmorra...</span></div>
 <script>try{if(!/^pt/i.test(navigator.language||"pt"))document.getElementById("bootSplashTxt").textContent="Loading the dungeon..."}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=462">
+<link rel="stylesheet" href="style.css?v=463">
 <script>
 // A abertura so sai quando (1) a pagina inteira ja foi lida (DOMContentLoaded) e o 1o quadro do app foi pintado (sair antes mostrava um flash
 // cinza vazio e depois a tela de login por baixo, visto em video de teste) E (2) quem ja tinha sessao neste aparelho teve login confirmado e o
@@ -16731,7 +16731,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
     <div class="passo on" id="passoLogin">
       <div class="loginEscolha" id="loginEscolha">
         <div class="marca">
-          <span class="titulo logoDL">dungeon<b>log</b></span>
+          <span class="logoLock placa" aria-label="dungeonlog"><span class="logoTile" aria-hidden="true"><svg viewBox="285 288 504 500"><path d="M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z"/><rect x="285" y="698" width="117" height="90" rx="14"/><rect x="414" y="698" width="117" height="90" rx="14"/><rect x="543" y="698" width="117" height="90" rx="14"/><rect x="672" y="698" width="117" height="90" rx="14"/></svg></span><span class="titulo logoDL">dungeon<b>log</b></span></span>
         </div>
         <p class="loginEscolhaTagline" data-i18n="login.tagline">Suas tarefas viram uma aventura</p>
         <label class="loginAceite"><input type="checkbox" class="loginAceiteChk"><span><span data-i18n="login.aceitoPre">Li e concordo com os </span><a class="loginTermosLink" data-k="terms" target="_blank" rel="noopener" data-i18n="login.termos">Termos de Uso</a><span data-i18n="login.aceitoE"> e a </span><a class="loginTermosLink" data-k="privacy" target="_blank" rel="noopener" data-i18n="login.privacidade">Política de Privacidade</a></span></label><p class="loginAceiteMsg" data-i18n="login.aceiteErro">Marque a caixa acima para continuar.</p>
@@ -16755,7 +16755,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
 
       <div class="loginFormWrap" id="loginFormWrap" style="display:none">
       <div class="marca">
-        <span class="titulo logoDL">dungeon<b>log</b></span>
+        <span class="logoLock placa" aria-label="dungeonlog"><span class="logoTile" aria-hidden="true"><svg viewBox="285 288 504 500"><path d="M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z"/><rect x="285" y="698" width="117" height="90" rx="14"/><rect x="414" y="698" width="117" height="90" rx="14"/><rect x="543" y="698" width="117" height="90" rx="14"/><rect x="672" y="698" width="117" height="90" rx="14"/></svg></span><span class="titulo logoDL">dungeon<b>log</b></span></span>
         <p class="loginModo" id="loginModo" data-i18n="login.entreNaSuaConta">Entre na sua conta</p>
       </div>
 
@@ -16993,7 +16993,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
   card.insertAdjacentHTML('afterbegin', `
     <div class="passo" id="passoVerificarEmail">
       <div class="marca">
-        <span class="titulo logoDL">dungeon<b>log</b></span>
+        <span class="logoLock placa" aria-label="dungeonlog"><span class="logoTile" aria-hidden="true"><svg viewBox="285 288 504 500"><path d="M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z"/><rect x="285" y="698" width="117" height="90" rx="14"/><rect x="414" y="698" width="117" height="90" rx="14"/><rect x="543" y="698" width="117" height="90" rx="14"/><rect x="672" y="698" width="117" height="90" rx="14"/></svg></span><span class="titulo logoDL">dungeon<b>log</b></span></span>
       </div>
       <div class="verificarBloco">
         <span class="verificarIcone"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
@@ -17789,7 +17789,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
   const htmlSplash = `
     <div class="passo on" id="passoSplash">
       <div class="marca">
-        <span class="titulo logoDL">dungeon<b>log</b></span>
+        <span class="logoLock" aria-label="dungeonlog"><span class="logoTile" aria-hidden="true"><svg viewBox="285 288 504 500"><path d="M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z"/><rect x="285" y="698" width="117" height="90" rx="14"/><rect x="414" y="698" width="117" height="90" rx="14"/><rect x="543" y="698" width="117" height="90" rx="14"/><rect x="672" y="698" width="117" height="90" rx="14"/></svg></span><span class="titulo logoDL">dungeon<b>log</b></span></span>
       </div>
     </div>
   `;
@@ -19432,7 +19432,7 @@ window.mostrarNivelUp = function(nivel, aoFechar){
       const emailSeguro = (user.email || '').replace(/</g,'');
       document.body.insertAdjacentHTML('beforeend', `
         <div id="bloqueioVerificacaoEmail">
-          <span class="titulo logoDL">dungeon<b>log</b></span>
+          <span class="logoLock" aria-label="dungeonlog"><span class="logoTile" aria-hidden="true"><svg viewBox="285 288 504 500"><path d="M285 672 V543 A255 255 0 0 1 795 543 V672 A14 14 0 0 1 781 686 H660 V560 A120 120 0 0 0 420 560 V686 H299 A14 14 0 0 1 285 672 Z"/><rect x="285" y="698" width="117" height="90" rx="14"/><rect x="414" y="698" width="117" height="90" rx="14"/><rect x="543" y="698" width="117" height="90" rx="14"/><rect x="672" y="698" width="117" height="90" rx="14"/></svg></span><span class="titulo logoDL">dungeon<b>log</b></span></span>
           <div class="verificarBloco">
             <span class="verificarIcone"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
             <h2 class="verificarTitulo">${en ? 'Confirm your email' : 'Confirme seu e-mail'}</h2>

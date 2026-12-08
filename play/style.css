@@ -7343,7 +7343,7 @@ body.diaDescanso .list{opacity:.45}
   --sel-bg:#372B22; --poco:#140F0C;
 }
 .arena{margin:6px 14px 0 !important;
-  border-radius:120px 120px 22px 22px !important;border:3px solid var(--accent);
+  border-radius:150px 150px 22px 22px !important;border:3px solid var(--accent);border-bottom:3px solid var(--accent) !important;
   box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden;box-sizing:border-box}
 /* NAO mexer na altura/largura/padding da arena: a arte dos cenarios usa background-size:cover e o "chao" da
    arte so bate com os pes do heroi/monstro na geometria original (min-height 188px). */

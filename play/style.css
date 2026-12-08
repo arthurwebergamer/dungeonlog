@@ -7342,9 +7342,11 @@ body.diaDescanso .list{opacity:.45}
   --text:#F6EFE2; --muted:#C9BBA4; --dim:#948670; --accent:#EBD7AA; --accent-dim:#3A2F22;
   --sel-bg:#372B22; --poco:#140F0C;
 }
-.arena{width:84% !important;margin:6px auto 0 !important;height:clamp(175px,27vh,230px) !important;
-  border-radius:160px 160px 22px 22px !important;border:3px solid var(--accent);
-  box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.arena{margin:6px 14px 0 !important;
+  border-radius:150px 150px 22px 22px !important;border:3px solid var(--accent);
+  box-shadow:0 0 0 6px var(--panel-2),0 18px 40px rgba(0,0,0,.45);overflow:hidden;box-sizing:border-box}
+/* NAO mexer na altura/largura/padding da arena: a arte dos cenarios usa background-size:cover e o "chao" da
+   arte so bate com os pes do heroi/monstro na geometria original (min-height 188px). */
 .tocha-arena{display:none !important}
 :root[data-tema="grafite"] .arena-bg-layer{filter:sepia(.75) saturate(1.5) hue-rotate(-12deg) brightness(.85)}
 #statsBarra.xpwrap{background:transparent !important;border:none !important;border-radius:0 !important;

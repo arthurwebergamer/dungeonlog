@@ -1067,7 +1067,7 @@
 
 /* ===== Bloco style #17 ===== */
 /* ============ INVENTARIO ============ */
-  .pxi{background-image:url("sheet.png?v=1");background-repeat:no-repeat;image-rendering:pixelated;flex:none}
+  .pxi{background-image:url("sheet.png?v=2");background-repeat:no-repeat;image-rendering:pixelated;flex:none}
 
   #viewInventario{padding:14px 14px 8px}
 
@@ -1502,6 +1502,13 @@
     --accent:#FFFFFF; --accent-dim:#4A4A4A;
     --gold:#E8E8E8; --blood:#B8B8B8; --mobname:#E0E0E0; --sel-bg:#4A4A4A; --poco:#1C1C1C;
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
+  }
+  :root[data-tema="natal"]{
+    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
+    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
+    --accent:#B8262C; --accent-dim:#6F0F11;
+    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
+    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
   }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
@@ -3551,6 +3558,13 @@
     --accent:#FFFFFF; --accent-dim:#4A4A4A;
     --gold:#E8E8E8; --blood:#B8B8B8; --mobname:#E0E0E0; --sel-bg:#4A4A4A; --poco:#1C1C1C;
     --arena-1:#454545; --arena-2:#383838; --arena-3:#2C2C2C; --xp2:#EDEDED;
+  }
+  :root[data-tema="natal"]{
+    --bg:#142614; --panel:#1D351D; --panel-2:#264426; --panel-3:#325632;
+    --line:#46704A; --text:#F6EBDC; --muted:#D4B896; --dim:#9B8466;
+    --accent:#B8262C; --accent-dim:#6F0F11;
+    --gold:#E6BE9A; --blood:#B8262C; --mobname:#E6BE9A; --sel-bg:#6F0F11; --poco:#0E1B0E;
+    --arena-1:#325632; --arena-2:#264426; --arena-3:#1D351D; --xp2:#E6BE9A;
   }
   /* v4.158 (pedido do usuario -- "o verde-magenta nao combina com o
      app"): Floresta (id mantido por compatibilidade com localStorage
@@ -6543,7 +6557,7 @@ animation:tdEntra .45s cubic-bezier(.2,1.3,.4,1) both}
 .cena .martelo{margin-left:30px;bottom:80px;transform:rotate(30deg)}
 @keyframes marteloBate{0%,35%{transform:rotate(30deg)}55%,70%{transform:rotate(-72deg)}100%{transform:rotate(30deg)}}
 .fg{top:96px}
-.fSlots i.pxi.on{background-image:url("sheet.png?v=1");background-repeat:no-repeat}
+.fSlots i.pxi.on{background-image:url("sheet.png?v=2");background-repeat:no-repeat}
 .cena[data-calor] .ibox{box-shadow:none;border-color:transparent}
 .cena .forjaPeca{bottom:72px}
 /* escala inteira (2x dos sprites 32px) em tudo da cena: sem pixel esticado */
@@ -7322,3 +7336,44 @@ body.diaDescanso .list{opacity:.45}
 :root[data-tema="branco"] #confirmCancelar{border-color:var(--line) !important}
 
 :root[data-tema="branco"] #ficha .iname,:root[data-tema="branco"] #ficha .imeta{filter:brightness(.7) saturate(1.15)}
+
+/* EVENTO DE NATAL: neve na arena (so no tema Natal). Duas camadas compostas (transform). O deslocamento de cada ciclo e
+   EXATAMENTE a altura do tile, entao o fim do loop encaixa com o comeco sem salto. */
+:root[data-tema="natal"] .arena::after{
+  content:"";position:absolute;left:0;right:0;pointer-events:none;will-change:transform}
+:root[data-tema="natal"] .arena::after{
+  top:-200px;height:calc(100% + 200px);z-index:2;opacity:.55;
+  background-image:
+    radial-gradient(circle,#fff 0 1.2px,transparent 2px),
+    radial-gradient(circle,#fff 0 1px,transparent 1.8px),
+    radial-gradient(circle,#fff 0 1.2px,transparent 2px);
+  background-size:200px 200px;
+  background-position:24px 30px,118px 96px,170px 160px;
+  animation:natalNeveA 14s linear infinite}
+@keyframes natalNeveA{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,200px,0)}}
+@media (prefers-reduced-motion:reduce){:root[data-tema="natal"] .arena::after{animation:none}}
+
+/* etiqueta "Festivo" (itens e monstros de evento) */
+.cel .fest{position:absolute;left:3px;top:2px;font-size:11px;line-height:1;color:var(--gold);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.cel .fest::before{content:"\2726"}
+.bestsecao{grid-column:1/-1;margin-top:6px;font-family:Silkscreen,ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+
+/* aviso do evento de Natal (mostra o artigo do blog) */
+#natalSheet{max-height:88vh;display:flex;flex-direction:column}
+.natalArtigo{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--text);font:400 14px/1.55 'Outfit',sans-serif}
+#natalSheet .restOk,#natalSheet .restNao{flex:0 0 auto}
+.natalArtigo img.capa{display:block;width:100%;height:auto;border-radius:10px;margin:2px 0 10px}
+.natalArtigo h1{font:600 19px/1.25 'Outfit',sans-serif;margin:0 0 8px}
+.natalArtigo h2{font:600 15px/1.3 'Outfit',sans-serif;margin:14px 0 4px;color:var(--gold)}
+.natalArtigo p,.natalArtigo ul{margin:0 0 8px;color:var(--muted)}
+.natalArtigo a{color:var(--gold)}
+.natalSprites{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}
+.natalSprites img{width:56px;height:56px;image-rendering:pixelated}
+.natalBlog{text-align:center;text-decoration:none;box-sizing:border-box;background:var(--accent);margin-top:12px}
+/* desktop: o .edsheet usa zoom:1.3, entao o limite de altura do aviso de Natal precisa dividir por 1.3 pra caber na janela */
+@media (min-width:900px) and (pointer:fine), (min-width:1100px){
+  #natalSheet{max-height:calc(88vh / 1.3)}
+}
+#natalBlog{-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .08s ease}
+#natalBlog:active{transform:scale(.97);filter:brightness(1.12)}
+
